@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UGX ESPORTS Admin</title>
+<style>
+body{background:#090909;color:white;font-family:Arial;text-align:center;padding:30px 15px}
+.box{max-width:400px;margin:50px auto;background:#181818;padding:25px;border:1px solid #e22;border-radius:12px}
+h1{color:#f33}
+input,button{width:100%;padding:13px;margin:10px 0;box-sizing:border-box;border-radius:6px}
+input{background:#222;color:white;border:1px solid #555}
+button{background:#e22;color:white;border:0;font-weight:bold}
+#message{color:#ddd;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>UGX ESPORTS</h1>
+<h3>ADMIN LOGIN</h3>
+<input id="email" type="email" placeholder="Admin Email">
+<input id="password" type="password" placeholder="Password">
+<button id="login">LOGIN</button>
+<p id="message"></p>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,sendEmailVerification} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const app=initializeApp({
+apiKey:"AIzaSyB8mFqVYjMRvDsh1q7n3LC9_vPmvil1ubU",
+authDomain:"ugxesports.firebaseapp.com",
+projectId:"ugxesports",
+storageBucket:"ugxesports.firebasestorage.app",
+messagingSenderId:"792548774605",
+appId:"1:792548774605:web:41ed54ca1d3a79dd748f84"
+});
+
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+document.getElementById("login").onclick=async()=>{
+const message=document.getElementById("message");
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+
+try{
+message.textContent="Checking...";
+const result=await signInWithEmailAndPassword(auth,email,password);
+const user=result.user;
+
+if(!user.emailVerified){
+await sendEmailVerification(user);
+message.textContent="Verification email sent. Check your inbox.";
+return;
+}
+
+const adminDoc=await getDoc(doc(db,"admins",user.uid));
+if(!adminDoc.exists() || adminDoc.data().role!=="admin"){
+message.textContent="Access denied.";
+return;
+}
+
+message.textContent="Admin verified successfully!";
+}catch(error){
+message.textContent="Login error: "+error.message;
+}
+};
+</script>
+</body>
+</html>
