@@ -1,73 +1,283 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UGX ESPORTS Admin</title>
+<title>UGX ESPORTS Admin Dashboard</title>
 <style>
-body{background:#090909;color:white;font-family:Arial;text-align:center;padding:30px 15px}
-.box{max-width:400px;margin:50px auto;background:#181818;padding:25px;border:1px solid #e22;border-radius:12px}
-h1{color:#f33}
-input,button{width:100%;padding:13px;margin:10px 0;box-sizing:border-box;border-radius:6px}
-input{background:#222;color:white;border:1px solid #555}
-button{background:#e22;color:white;border:0;font-weight:bold}
-#message{color:#ddd;overflow-wrap:anywhere}
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif;padding:18px}
+h1,h2{color:#f33}
+.box{max-width:850px;margin:20px auto;background:#181818;padding:20px;border:1px solid #444;border-radius:12px}
+input,select,button{width:100%;padding:12px;margin:7px 0;border-radius:6px}
+input,select{background:#222;color:white;border:1px solid #555}
+button{background:#e22;color:white;border:0;font-weight:bold;cursor:pointer}
+.secondary{background:#444}
+.card{background:#222;padding:14px;margin:12px 0;border-radius:8px;border-left:3px solid #e22;overflow-wrap:anywhere}
+.actions{display:flex;gap:8px}
+.actions button{flex:1}
+#dashboard{display:none}
+#message{overflow-wrap:anywhere;color:#ddd}
+small{color:#bbb}
 </style>
 </head>
 <body>
-<div class="box">
+
+<div class="box" id="loginBox">
 <h1>UGX ESPORTS</h1>
-<h3>ADMIN LOGIN</h3>
+<h2>ADMIN LOGIN</h2>
 <input id="email" type="email" placeholder="Admin Email">
 <input id="password" type="password" placeholder="Password">
-<button id="login">LOGIN</button>
+<button id="loginBtn">LOGIN</button>
 <p id="message"></p>
+</div>
+
+<div id="dashboard">
+<div class="box">
+<h1>UGX ESPORTS</h1>
+<h2>ADMIN DASHBOARD</h2>
+<button class="secondary" id="logoutBtn">LOGOUT</button>
+</div>
+
+<div class="box">
+<h2>Create Free Tournament</h2>
+<input id="tName" placeholder="Tournament Name">
+<select id="tMode">
+<option value="Solo">Solo</option>
+<option value="Duo">Duo</option>
+<option value="Squad">Squad</option>
+</select>
+<input id="tDate" type="date">
+<input id="tTime" type="time">
+<button id="createBtn">CREATE TOURNAMENT</button>
+<p id="tMessage"></p>
+</div>
+
+<div class="box">
+<h2>Tournaments</h2>
+<button class="secondary" id="refreshT">REFRESH TOURNAMENTS</button>
+<div id="tournamentsList">Loading...</div>
+</div>
+
+<div class="box">
+<h2>Player Registrations</h2>
+<button class="secondary" id="refreshR">REFRESH PLAYERS</button>
+<button class="secondary" id="csvBtn">EXPORT CSV</button>
+<div id="registrationsList">Loading...</div>
+</div>
 </div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {getAuth,signInWithEmailAndPassword,sendEmailVerification} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {
+ getAuth, signInWithEmailAndPassword, signOut,
+ sendEmailVerification
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+ getFirestore, doc, getDoc, collection, getDocs,
+ addDoc, updateDoc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const app=initializeApp({
-apiKey:"AIzaSyB8mFqVYjMRvDsh1q7n3LC9_vPmvil1ubU",
-authDomain:"ugxesports.firebaseapp.com",
-projectId:"ugxesports",
-storageBucket:"ugxesports.firebasestorage.app",
-messagingSenderId:"792548774605",
-appId:"1:792548774605:web:41ed54ca1d3a79dd748f84"
+ apiKey:"AIzaSyB8mFqVYjMRvDsh1q7n3LC9_vPmvil1ubU",
+ authDomain:"ugxesports.firebaseapp.com",
+ projectId:"ugxesports",
+ storageBucket:"ugxesports.firebasestorage.app",
+ messagingSenderId:"792548774605",
+ appId:"1:792548774605:web:41ed54ca1d3a79dd748f84"
 });
 
 const auth=getAuth(app);
 const db=getFirestore(app);
 
-document.getElementById("login").onclick=async()=>{
-const message=document.getElementById("message");
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
+const $=id=>document.getElementById(id);
+let registrations=[];
 
-try{
-message.textContent="Checking...";
-const result=await signInWithEmailAndPassword(auth,email,password);
-const user=result.user;
-
-if(!user.emailVerified){
-await sendEmailVerification(user);
-message.textContent="Verification email sent. Check your inbox.";
-return;
+function showMessage(message){
+ $("message").textContent=message;
 }
 
-const adminDoc=await getDoc(doc(db,"admins",user.uid));
-if(!adminDoc.exists() || adminDoc.data().role!=="admin"){
-message.textContent="Access denied.";
-return;
+async function verifyAdmin(user){
+ await user.reload();
+
+ if(!user.emailVerified){
+   await sendEmailVerification(user);
+   showMessage("Please verify your email. Verification link sent.");
+   return false;
+ }
+
+ const adminDoc=await getDoc(doc(db,"admins",user.uid));
+
+ if(!adminDoc.exists() || adminDoc.data().role!=="admin"){
+   showMessage("Access denied.");
+   return false;
+ }
+
+ $("loginBox").style.display="none";
+ $("dashboard").style.display="block";
+ await loadTournaments();
+ await loadRegistrations();
+ return true;
 }
 
-message.textContent="Admin verified successfully!";
-}catch(error){
-message.textContent="Login error: "+error.message;
+$("loginBtn").onclick=async()=>{
+ try{
+   showMessage("Checking login...");
+   const result=await signInWithEmailAndPassword(
+     auth,$("email").value.trim(),$("password").value
+   );
+   await verifyAdmin(result.user);
+ }catch(error){
+   showMessage("Login error: "+error.message);
+ }
+};
+
+$("logoutBtn").onclick=async()=>{
+ await signOut(auth);
+ $("dashboard").style.display="none";
+ $("loginBox").style.display="block";
+ $("password").value="";
+ showMessage("Logged out.");
+};
+
+async function loadTournaments(){
+ $("tournamentsList").textContent="Loading...";
+ try{
+   const snap=await getDocs(collection(db,"tournaments"));
+   $("tournamentsList").innerHTML="";
+   if(snap.empty){
+     $("tournamentsList").textContent="No tournaments yet.";
+     return;
+   }
+   snap.forEach(item=>{
+     const t=item.data();
+     const card=document.createElement("div");
+     card.className="card";
+     const title=document.createElement("b");
+     title.textContent=t.title||"Untitled tournament";
+     const details=document.createElement("p");
+     details.textContent=(t.mode||"")+
+       " | "+(t.date||"")+
+       " | "+(t.time||"");
+     card.append(title,details);
+     $("tournamentsList").append(card);
+   });
+ }catch(error){
+   $("tournamentsList").textContent="Error: "+error.message;
+ }
 }
+
+$("createBtn").onclick=async()=>{
+ const title=$("tName").value.trim();
+ const mode=$("tMode").value;
+ const date=$("tDate").value;
+ const time=$("tTime").value;
+
+ if(!title||!date||!time){
+   $("tMessage").textContent="Fill all tournament details.";
+   return;
+ }
+
+ try{
+   await addDoc(collection(db,"tournaments"),{
+     title,mode,date,time,type:"Free",
+     createdAt:Date.now()
+   });
+   $("tMessage").textContent="Tournament created!";
+   $("tName").value="";
+   $("tDate").value="";
+   $("tTime").value="";
+   await loadTournaments();
+ }catch(error){
+   $("tMessage").textContent="Error: "+error.message;
+ }
+};
+
+async function loadRegistrations(){
+ $("registrationsList").textContent="Loading...";
+ try{
+   const snap=await getDocs(collection(db,"registrations"));
+   registrations=snap.docs.map(d=>({id:d.id,...d.data()}));
+   $("registrationsList").innerHTML="";
+
+   if(registrations.length===0){
+     $("registrationsList").textContent="No registrations yet.";
+     return;
+   }
+
+   registrations.forEach(r=>{
+     const card=document.createElement("div");
+     card.className="card";
+
+     const info=document.createElement("div");
+     info.textContent=
+       "Player: "+(r.playerName||"")+
+       "\nBGMI ID: "+(r.bgmiId||"")+
+       "\nIGN: "+(r.ign||"")+
+       "\nMode: "+(r.mode||"")+
+       "\nWhatsApp: "+(r.whatsapp||"")+
+       "\nTournament ID: "+(r.tournamentId||"")+
+       "\nStatus: "+(r.status||"Pending");
+     info.style.whiteSpace="pre-line";
+
+     const actions=document.createElement("div");
+     actions.className="actions";
+
+     const approve=document.createElement("button");
+     approve.textContent="APPROVE";
+     approve.onclick=()=>changeStatus(r.id,"Approved");
+
+     const reject=document.createElement("button");
+     reject.textContent="REJECT";
+     reject.className="secondary";
+     reject.onclick=()=>changeStatus(r.id,"Rejected");
+
+     actions.append(approve,reject);
+     card.append(info,actions);
+     $("registrationsList").append(card);
+   });
+ }catch(error){
+   $("registrationsList").textContent="Error: "+error.message;
+ }
+}
+
+async function changeStatus(id,status){
+ try{
+   await updateDoc(doc(db,"registrations",id),{
+     status:status,
+     reviewedAt:Date.now()
+   });
+   alert("Player status: "+status);
+   await loadRegistrations();
+ }catch(error){
+   alert("Error: "+error.message);
+ }
+}
+
+$("refreshT").onclick=loadTournaments;
+$("refreshR").onclick=loadRegistrations;
+
+$("csvBtn").onclick=()=>{
+ if(registrations.length===0){
+   alert("No registrations to export.");
+   return;
+ }
+
+ const fields=["playerName","bgmiId","ign","mode","whatsapp","tournamentId","status"];
+ const quote=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
+ const rows=[fields.join(",")];
+
+ registrations.forEach(r=>{
+   rows.push(fields.map(f=>quote(f==="status"?(r.status||"Pending"):r[f])).join(","));
+ });
+
+ const blob=new Blob([rows.join("\n")],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="UGX-ESPORTS-Registrations.csv";
+ a.click();
+ URL.revokeObjectURL(url);
 };
 </script>
 </body>
