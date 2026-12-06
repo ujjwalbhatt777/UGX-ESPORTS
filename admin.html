@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UGX ESPORTS Admin Dashboard</title>
+<title>UGX ESPORTS Admin</title>
 
 <style>
 *{box-sizing:border-box}
@@ -16,16 +16,15 @@ body{
 header{
   background:#151515;
   padding:18px;
-  text-align:center;
   border-bottom:2px solid #e50914;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
 }
-header h1{
-  margin:0;
-  color:#e50914;
-  letter-spacing:2px;
-}
-header p{color:#aaa;margin:7px 0 0}
-.container{max-width:1100px;margin:auto;padding:16px}
+h1{font-size:22px;margin:0;color:#ff3030}
+h2{font-size:19px}
+main{max-width:1100px;margin:auto;padding:18px}
 .card{
   background:#171717;
   border:1px solid #333;
@@ -33,68 +32,50 @@ header p{color:#aaa;margin:7px 0 0}
   padding:16px;
   margin:14px 0;
 }
-h2{color:#e50914;margin-top:0}
-h3{margin:8px 0;color:#fff}
 input,select,button{
   width:100%;
   padding:12px;
-  margin:6px 0;
+  margin:7px 0;
   border-radius:7px;
   border:1px solid #444;
-  background:#0d0d0d;
+  background:#222;
   color:white;
   font-size:15px;
 }
 button{
-  background:#e50914;
+  background:#d71920;
   border:0;
   font-weight:bold;
   cursor:pointer;
 }
+button.secondary{background:#444}
+button.green{background:#168044}
+button.orange{background:#b66b00}
 button:disabled{opacity:.5;cursor:not-allowed}
-.btn-secondary{background:#444}
-.btn-green{background:#168a45}
-.btn-blue{background:#1769aa}
-.btn-orange{background:#b66a00}
-.btn-red{background:#b00020}
-.small-btn{
-  width:auto;
-  padding:9px 12px;
-  margin:4px;
-  font-size:13px;
+.row{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
 }
-.status{
-  display:inline-block;
-  padding:6px 12px;
-  border-radius:20px;
-  font-size:12px;
-  font-weight:bold;
-  margin:7px 0;
+.row button{flex:1;min-width:100px}
+.tabs{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
 }
-.upcoming{background:#755000;color:#fff}
-.live{background:#a00000;color:#fff}
-.completed{background:#176b39;color:#fff}
-.section-title{
-  border-left:4px solid #e50914;
-  padding-left:10px;
-  margin-top:28px;
-}
-.details{color:#bbb;line-height:1.7;overflow-wrap:anywhere}
-.actions{display:flex;flex-wrap:wrap;gap:5px}
-.actions button{flex:1;min-width:110px}
-.message{color:#aaa;font-size:14px}
-.hidden{display:none!important}
-hr{border:0;border-top:1px solid #333;margin:18px 0}
-a{color:#ff4545}
-.registration{
-  background:#101010;
-  border:1px solid #333;
-  padding:12px;
-  border-radius:8px;
+.tabs button{flex:1;min-width:90px}
+.item{
+  background:#202020;
+  padding:13px;
+  border-radius:9px;
   margin:10px 0;
-  overflow-wrap:anywhere;
+  border-left:3px solid #e50914;
 }
-footer{text-align:center;color:#777;padding:25px}
+.small{color:#aaa;font-size:13px}
+.status{color:#ff5555;font-weight:bold}
+.hidden{display:none!important}
+.message{color:#ff7777;white-space:pre-wrap}
+#dashboard{display:none}
 </style>
 </head>
 
@@ -102,148 +83,86 @@ footer{text-align:center;color:#777;padding:25px}
 
 <header>
   <h1>UGX ESPORTS</h1>
-  <p>ADMIN CONTROL PANEL</p>
+  <button id="logoutBtn" class="secondary hidden" style="width:auto">Logout</button>
 </header>
 
-<div class="container">
+<main>
 
-  <!-- LOGIN -->
-  <div class="card" id="loginBox">
-    <h2>Admin Login</h2>
-    <input id="email" type="email" placeholder="Admin Email">
-    <input id="password" type="password" placeholder="Password">
-    <button id="loginBtn">LOGIN</button>
-    <p id="loginMessage" class="message"></p>
+<section id="loginBox" class="card">
+  <h2>Admin Login</h2>
+  <input id="email" type="email" placeholder="Admin Email">
+  <input id="password" type="password" placeholder="Password">
+  <button id="loginBtn">LOGIN</button>
+  <p id="loginMessage" class="message"></p>
+</section>
+
+<section id="dashboard">
+
+  <div class="card">
+    <h2>Create Tournament</h2>
+    <input id="tName" placeholder="Tournament Name">
+    <select id="tGame">
+      <option value="BGMI">BGMI</option>
+      <option value="Free Fire">Free Fire</option>
+    </select>
+    <select id="tMode">
+      <option value="Solo">Solo</option>
+      <option value="Duo">Duo</option>
+      <option value="Squad">Squad</option>
+    </select>
+    <input id="tDate" type="date">
+    <input id="tTime" type="time">
+    <input id="tMap" placeholder="Map (Erangel / Miramar etc.)">
+    <input id="tPrize" placeholder="Prize Details">
+    <input id="tEntry" placeholder="Entry Details">
+    <button id="createBtn">CREATE TOURNAMENT</button>
+    <button id="cancelEditBtn" class="secondary hidden">CANCEL EDIT</button>
+    <p id="tMessage" class="message"></p>
   </div>
 
-  <!-- DASHBOARD -->
-  <div id="dashboard" class="hidden">
-
-    <div class="card">
-      <h2>Welcome Admin</h2>
-      <p class="message" id="adminEmail"></p>
-      <button class="btn-secondary" id="logoutBtn">LOGOUT</button>
-      <hr>
-      <h3>WhatsApp Channel</h3>
-      <p>
-        <a href="https://whatsapp.com/channel/0029Vb9bXim9mrGY5sf5vU3a"
-           target="_blank">
-          UGX ESPORTS WhatsApp Channel
-        </a>
-      </p>
+  <div class="card">
+    <h2>Tournaments</h2>
+    <div class="tabs">
+      <button data-tournament-tab="Upcoming">Upcoming</button>
+      <button data-tournament-tab="Live">Live</button>
+      <button data-tournament-tab="Completed">Completed</button>
     </div>
-
-    <!-- CREATE TOURNAMENT -->
-    <div class="card">
-      <h2>Create Tournament</h2>
-
-      <select id="tGame">
-        <option value="BGMI">BGMI</option>
-        <option value="Free Fire">Free Fire</option>
-      </select>
-
-      <input id="tName" placeholder="Tournament Name">
-
-      <select id="tMode">
-        <option value="Solo">Solo</option>
-        <option value="Duo">Duo</option>
-        <option value="Squad">Squad</option>
-      </select>
-
-      <input id="tDate" type="date">
-      <input id="tTime" type="time">
-      <input id="tYoutube" type="url" placeholder="YouTube Live Link (optional)">
-
-      <select id="tStatus">
-        <option value="Upcoming">Upcoming</option>
-        <option value="Live">Live</option>
-      </select>
-
-      <button id="createBtn">CREATE TOURNAMENT</button>
-      <p id="tMessage" class="message"></p>
-    </div>
-
-    <!-- TOURNAMENT SECTIONS -->
-    <h2 class="section-title">Tournament Management</h2>
-
-    <h3 class="section-title">🟡 UPCOMING TOURNAMENTS</h3>
-    <div id="upcomingList"></div>
-
-    <h3 class="section-title">🔴 LIVE TOURNAMENTS</h3>
-    <div id="liveList"></div>
-
-    <h3 class="section-title">🟢 COMPLETED TOURNAMENTS</h3>
-    <div id="completedList"></div>
-
-    <!-- REGISTRATIONS -->
-    <h2 class="section-title">Player Registrations</h2>
-
-    <div class="card">
-      <button class="btn-secondary" id="refreshRegistrations">
-        REFRESH REGISTRATIONS
-      </button>
-      <button class="btn-green" id="exportBtn">
-        EXPORT REGISTRATIONS CSV
-      </button>
-      <p id="registrationMessage" class="message"></p>
-    </div>
-
-    <h3 class="section-title">Pending Players</h3>
-    <div id="pendingList"></div>
-
-    <h3 class="section-title">Approved Players</h3>
-    <div id="approvedList"></div>
-
-    <h3 class="section-title">Rejected Players</h3>
-    <div id="rejectedList"></div>
-
+    <div id="tournamentsList"></div>
   </div>
-</div>
-  <footer>UGX ESPORTS © 2026</footer>
-  fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${firebaseConfig.apiKey}`, {
-  method: "POST",
-  headers: {"Content-Type": "application/json"},
-  body: JSON.stringify({
-    email: "not-an-email",
-    password: "test123456",
-    returnSecureToken: true
-  })
-})
-.then(async response => {
-  const data = await response.json();
-  alert("Firebase API test: " + (data.error?.message || "Unexpected response"));
-})
-.catch(error => alert("Network test error: " + error.message));
+
+  <div class="card">
+    <h2>Player Registrations</h2>
+    <div class="tabs">
+      <button data-reg-tab="Pending">Pending</button>
+      <button data-reg-tab="Approved">Approved</button>
+      <button data-reg-tab="Rejected">Rejected</button>
+    </div>
+    <button id="exportBtn" class="green">EXPORT CSV</button>
+    <div id="registrationsList"></div>
+  </div>
+
+</section>
+</main>
 
 <script type="module">
-
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  getDocs,
-  getDoc,
-  doc,
-  updateDoc,
-  deleteDoc,
-  serverTimestamp
-}
-from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
 import {
-  getAuth,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged
-}
-from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+ getFirestore, collection, addDoc, getDocs, getDoc,
+ doc, updateDoc, deleteDoc, serverTimestamp
+} from
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
+import {
+ getAuth, signInWithEmailAndPassword, signOut,
+ onAuthStateChanged
+} from
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
+/* Firebase Console se apni exact config copy karo */
 const firebaseConfig = {
-  apiKey: "AIzaSyB8mFqVYjMRvDsh1q7n3LC9_vPmvil1ubY",
+  apiKey: "PASTE_YOUR_FULL_FIREBASE_API_KEY_HERE",
   authDomain: "ugxesports.firebaseapp.com",
   projectId: "ugxesports",
   storageBucket: "ugxesports.firebasestorage.app",
@@ -254,731 +173,412 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
-  fetch(
-  `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${firebaseConfig.apiKey}`,
-  {
-    method: "POST",
-    headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({
-      email: "diagnostic-test@example.invalid",
-      password: "NotARealPassword123!",
-      returnSecureToken: true
-    })
-  }
-)
-.then(r => r.json())
-.then(data => {
-  $("loginMessage").textContent =
-    "API TEST: " + (data.error?.message || "Request accepted");
-})
-.catch(error => {
-  $("loginMessage").textContent = "TEST ERROR: " + error.message;
-});
 
 const $ = id => document.getElementById(id);
 
+let currentTournamentTab = "Upcoming";
+let currentRegistrationTab = "Pending";
+let editingId = null;
 let allRegistrations = [];
 
-function showMessage(id,message){
+function showMessage(id, message){
   $(id).textContent = message;
 }
 
-function safeText(value){
-  return String(value ?? "");
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
 }
 
-
-// ---------------- ADMIN AUTH ----------------
-
-async function verifyAdmin(user){
-
-  if(!user.emailVerified){
-    throw new Error("Please verify your admin email first.");
-  }
-
-  await user.getIdToken(true);
-
-  const adminRef = doc(db,"admins",user.uid);
-  const adminSnap = await getDoc(adminRef);
-
-  if(!adminSnap.exists() || adminSnap.data().role !== "admin"){
-    throw new Error("You are not an authorized admin.");
-  }
-
-  return true;
-}
-
-
-$("loginBtn").onclick = async()=>{
-
+$("loginBtn").onclick = async () => {
   const email = $("email").value.trim();
   const password = $("password").value;
 
   if(!email || !password){
-    showMessage("loginMessage","Enter email and password.");
+    showMessage("loginMessage","Email aur password bharo.");
     return;
   }
 
   $("loginBtn").disabled = true;
-  showMessage("loginMessage","Checking login...");
+  showMessage("loginMessage","Logging in...");
 
   try{
-
-    const result = await signInWithEmailAndPassword(
-      auth,email,password
-    );
-
-    await verifyAdmin(result.user);
-
-    showMessage("loginMessage","Login successful!");
-
+    await signInWithEmailAndPassword(auth,email,password);
   }catch(error){
-
-    showMessage("loginMessage","Login error: "+error.message);
-
-    if(auth.currentUser){
-      await signOut(auth);
-    }
-
+    showMessage("loginMessage",error.message);
   }finally{
     $("loginBtn").disabled = false;
   }
 };
 
+$("logoutBtn").onclick = async () => {
+  await signOut(auth);
+};
 
-onAuthStateChanged(auth,async user=>{
+onAuthStateChanged(auth, async user => {
+  $("dashboard").style.display = "none";
+  $("loginBox").style.display = "block";
+  $("logoutBtn").classList.add("hidden");
 
-  if(!user){
-    $("loginBox").classList.remove("hidden");
-    $("dashboard").classList.add("hidden");
+  if(!user) return;
+
+  if(!user.emailVerified){
+    await signOut(auth);
+    showMessage("loginMessage","Please verify your admin email first.");
     return;
   }
 
   try{
+    const adminRef = doc(db,"admins",user.uid);
+    const adminSnap = await getDoc(adminRef);
 
-    await verifyAdmin(user);
+    if(!adminSnap.exists() || adminSnap.data().role !== "admin"){
+      await signOut(auth);
+      showMessage("loginMessage","You are not an authorized admin.");
+      return;
+    }
 
-    $("loginBox").classList.add("hidden");
-    $("dashboard").classList.remove("hidden");
-    $("adminEmail").textContent = user.email || "";
+    $("loginBox").style.display = "none";
+    $("dashboard").style.display = "block";
+    $("logoutBtn").classList.remove("hidden");
 
-    await loadTournaments();
-    await loadRegistrations();
-
+    await refreshAll();
   }catch(error){
-
     showMessage("loginMessage",error.message);
-    await signOut(auth);
-
   }
 });
 
+async function refreshAll(){
+  await loadTournaments();
+  await loadRegistrations();
+}
 
-$("logoutBtn").onclick = async()=>{
-  await signOut(auth);
-};
+/* TOURNAMENTS */
 
+async function loadTournaments(){
+  const list = $("tournamentsList");
+  list.innerHTML = "Loading...";
 
-// ---------------- CREATE TOURNAMENT ----------------
+  try{
+    const snap = await getDocs(collection(db,"tournaments"));
+    list.innerHTML = "";
 
-$("createBtn").onclick = async()=>{
+    const tournaments = snap.docs.map(d => ({
+      id:d.id,
+      ...d.data()
+    }));
 
+    const filtered = tournaments.filter(t =>
+      (t.status || "Upcoming") === currentTournamentTab
+    );
+
+    if(!filtered.length){
+      list.textContent = "No tournaments in this section.";
+      return;
+    }
+
+    filtered.forEach(t => {
+      const card = document.createElement("div");
+      card.className = "item";
+
+      const title = escapeHTML(t.title);
+      const game = escapeHTML(t.game || "BGMI");
+      const mode = escapeHTML(t.mode);
+      const date = escapeHTML(t.date);
+      const time = escapeHTML(t.time);
+      const map = escapeHTML(t.map);
+      const prize = escapeHTML(t.prize);
+      const entry = escapeHTML(t.entry);
+      const status = t.status || "Upcoming";
+
+      card.innerHTML = `
+        <h3>${title}</h3>
+        <p>${game} | ${mode}</p>
+        <p>Date: ${date} | Time: ${time}</p>
+        <p>Map: ${map || "Not set"}</p>
+        <p>Prize: ${prize || "Not set"}</p>
+        <p>Entry: ${entry || "Not set"}</p>
+        <p class="status">Status: ${status}</p>
+        <div class="row">
+          <button class="green" data-action="Live">LIVE</button>
+          <button class="orange" data-action="Upcoming">UPCOMING</button>
+          <button data-action="Completed">COMPLETE</button>
+        </div>
+        <div class="row">
+          <button class="secondary" data-edit="1">EDIT</button>
+          <button class="secondary" data-delete="1">DELETE</button>
+        </div>
+      `;
+
+      card.querySelectorAll("[data-action]").forEach(btn => {
+        const nextStatus = btn.dataset.action;
+        btn.onclick = () => changeTournamentStatus(t.id,status,nextStatus);
+      });
+
+      const editBtn = card.querySelector("[data-edit]");
+      editBtn.disabled = status === "Completed";
+      editBtn.onclick = () => startEdit(t);
+
+      const deleteBtn = card.querySelector("[data-delete]");
+      deleteBtn.disabled = status === "Completed";
+      deleteBtn.onclick = () => removeTournament(t.id,status);
+
+      if(status === "Completed"){
+        card.querySelectorAll("[data-action]").forEach(b => b.disabled = true);
+      }
+
+      list.appendChild(card);
+    });
+
+  }catch(error){
+    list.textContent = "Error: " + error.message;
+  }
+}
+
+async function changeTournamentStatus(id,currentStatus,nextStatus){
+  if(currentStatus === "Completed"){
+    alert("Completed tournament cannot be changed.");
+    return;
+  }
+
+  if(!confirm("Change tournament status to " + nextStatus + "?")) return;
+
+  try{
+    await updateDoc(doc(db,"tournaments",id),{
+      status:nextStatus,
+      updatedAt:serverTimestamp()
+    });
+    await loadTournaments();
+  }catch(error){
+    alert(error.message);
+  }
+}
+
+async function removeTournament(id,status){
+  if(status === "Completed"){
+    alert("Completed tournament cannot be deleted.");
+    return;
+  }
+
+  if(!confirm("Delete this tournament?")) return;
+
+  try{
+    await deleteDoc(doc(db,"tournaments",id));
+    await loadTournaments();
+  }catch(error){
+    alert(error.message);
+  }
+}
+
+function startEdit(t){
+  if((t.status || "Upcoming") === "Completed") return;
+
+  editingId = t.id;
+  $("tName").value = t.title || "";
+  $("tGame").value = t.game || "BGMI";
+  $("tMode").value = t.mode || "Solo";
+  $("tDate").value = t.date || "";
+  $("tTime").value = t.time || "";
+  $("tMap").value = t.map || "";
+  $("tPrize").value = t.prize || "";
+  $("tEntry").value = t.entry || "";
+
+  $("createBtn").textContent = "UPDATE TOURNAMENT";
+  $("cancelEditBtn").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function clearTournamentForm(){
+  editingId = null;
+  ["tName","tDate","tTime","tMap","tPrize","tEntry"].forEach(id => $(id).value = "");
+  $("tGame").value = "BGMI";
+  $("tMode").value = "Solo";
+  $("createBtn").textContent = "CREATE TOURNAMENT";
+  $("cancelEditBtn").classList.add("hidden");
+}
+
+$("cancelEditBtn").onclick = clearTournamentForm;
+
+$("createBtn").onclick = async () => {
   const title = $("tName").value.trim();
   const game = $("tGame").value;
   const mode = $("tMode").value;
   const date = $("tDate").value;
   const time = $("tTime").value;
-  const youtube = $("tYoutube").value.trim();
-  const status = $("tStatus").value;
+  const map = $("tMap").value.trim();
+  const prize = $("tPrize").value.trim();
+  const entry = $("tEntry").value.trim();
 
   if(!title || !date || !time){
-    showMessage("tMessage","Please enter tournament name, date and time.");
+    showMessage("tMessage","Tournament name, date aur time required hain.");
     return;
   }
 
+  $("createBtn").disabled = true;
+
   try{
+    const data = {
+      title,game,mode,date,time,map,prize,entry,
+      updatedAt:serverTimestamp()
+    };
 
-    await addDoc(collection(db,"tournaments"),{
+    if(editingId){
+      await updateDoc(doc(db,"tournaments",editingId),data);
+      showMessage("tMessage","Tournament updated successfully.");
+    }else{
+      await addDoc(collection(db,"tournaments"),{
+        ...data,
+        status:"Upcoming",
+        createdAt:serverTimestamp()
+      });
+      showMessage("tMessage","Tournament created successfully.");
+    }
 
-      game,
-      title,
-      mode,
-      date,
-      time,
-      youtube,
-      status,
-      createdAt: serverTimestamp()
-
-    });
-
-    $("tName").value = "";
-    $("tDate").value = "";
-    $("tTime").value = "";
-    $("tYoutube").value = "";
-
-    showMessage("tMessage","Tournament created successfully!");
-
+    clearTournamentForm();
     await loadTournaments();
 
   }catch(error){
-
-    showMessage("tMessage","Error: "+error.message);
-
+    showMessage("tMessage",error.message);
+  }finally{
+    $("createBtn").disabled = false;
   }
-
 };
 
-
-// ---------------- LOAD TOURNAMENTS ----------------
-
-async function loadTournaments(){
-
-  $("upcomingList").textContent = "Loading...";
-  $("liveList").textContent = "Loading...";
-  $("completedList").textContent = "Loading...";
-
-  try{
-
-    const snap = await getDocs(collection(db,"tournaments"));
-
-    $("upcomingList").innerHTML = "";
-    $("liveList").innerHTML = "";
-    $("completedList").innerHTML = "";
-
-    snap.forEach(item=>{
-
-      const t = item.data();
-      const id = item.id;
-
-      // Old tournaments without status are treated as Upcoming.
-      const status = t.status || "Upcoming";
-
-      const card = document.createElement("div");
-      card.className = "card";
-
-      const title = document.createElement("h3");
-      title.textContent = t.title || "Untitled Tournament";
-
-      const badge = document.createElement("span");
-      badge.className = "status " +
-        (status === "Live" ? "live" :
-         status === "Completed" ? "completed" : "upcoming");
-
-      badge.textContent = status.toUpperCase();
-
-      const details = document.createElement("p");
-      details.className = "details";
-      details.textContent =
-        "Game: "+(t.game || "BGMI")+
-        " | Mode: "+(t.mode || "")+
-        "\nDate: "+(t.date || "")+
-        " | Time: "+(t.time || "");
-
-      details.style.whiteSpace = "pre-line";
-
-      card.append(title,badge,details);
-
-      if(t.youtube){
-
-        const link = document.createElement("a");
-        link.href = t.youtube;
-        link.target = "_blank";
-        link.textContent = "Open YouTube Link";
-        card.append(link);
-
-      }
-
-      const actions = document.createElement("div");
-      actions.className = "actions";
-
-      if(status === "Upcoming"){
-
-        const liveBtn = document.createElement("button");
-        liveBtn.className = "btn-red";
-        liveBtn.textContent = "GO LIVE";
-
-        liveBtn.onclick = ()=>setTournamentStatus(
-          id,"Live"
-        );
-
-        actions.append(liveBtn);
-
-      }
-
-      if(status === "Live"){
-
-        const upcomingBtn = document.createElement("button");
-        upcomingBtn.className = "btn-blue";
-        upcomingBtn.textContent = "MOVE TO UPCOMING";
-
-        upcomingBtn.onclick = ()=>setTournamentStatus(
-          id,"Upcoming"
-        );
-
-        const completeBtn = document.createElement("button");
-        completeBtn.className = "btn-green";
-        completeBtn.textContent = "MARK COMPLETED";
-
-        completeBtn.onclick = ()=>{
-          const confirmed = confirm(
-            "Are you sure? Completed tournament cannot be reactivated or deleted."
-          );
-
-          if(confirmed){
-            setTournamentStatus(id,"Completed");
-          }
-        };
-
-        actions.append(upcomingBtn,completeBtn);
-
-      }
-
-      // Completed tournaments are locked in the dashboard.
-      if(status !== "Completed"){
-
-        const editBtn = document.createElement("button");
-        editBtn.className = "btn-secondary";
-        editBtn.textContent = "EDIT DETAILS";
-        editBtn.onclick = ()=>editTournament(id,t);
-
-        const deleteBtn = document.createElement("button");
-        deleteBtn.className = "btn-red";
-        deleteBtn.textContent = "DELETE";
-        deleteBtn.onclick = ()=>deleteTournament(id);
-
-        actions.append(editBtn,deleteBtn);
-
-      }else{
-
-        const locked = document.createElement("p");
-        locked.className = "message";
-        locked.textContent =
-          "🔒 Permanently completed. Status changes and deletion are disabled.";
-
-        card.append(locked);
-
-      }
-
-      card.append(actions);
-
-      if(status === "Completed"){
-        $("completedList").append(card);
-      }else if(status === "Live"){
-        $("liveList").append(card);
-      }else{
-        $("upcomingList").append(card);
-      }
-
-    });
-
-    if(!$("upcomingList").children.length){
-      $("upcomingList").textContent = "No upcoming tournaments.";
-    }
-
-    if(!$("liveList").children.length){
-      $("liveList").textContent = "No live tournaments.";
-    }
-
-    if(!$("completedList").children.length){
-      $("completedList").textContent = "No completed tournaments.";
-    }
-
-  }catch(error){
-
-    $("upcomingList").textContent = "Error: "+error.message;
-    $("liveList").textContent = "";
-    $("completedList").textContent = "";
-
-  }
-
-}
-
-
-// ---------------- CHANGE TOURNAMENT STATUS ----------------
-
-async function setTournamentStatus(id,newStatus){
-
-  try{
-
-    const ref = doc(db,"tournaments",id);
-    const snap = await getDoc(ref);
-
-    if(!snap.exists()){
-      alert("Tournament not found.");
-      return;
-    }
-
-    const currentStatus = snap.data().status || "Upcoming";
-
-    if(currentStatus === "Completed"){
-      alert("This tournament is permanently completed.");
-      return;
-    }
-
-    if(!["Upcoming","Live","Completed"].includes(newStatus)){
-      alert("Invalid status.");
-      return;
-    }
-
-    await updateDoc(ref,{
-      status:newStatus
-    });
-
-    alert("Tournament moved to "+newStatus+".");
-
-    await loadTournaments();
-
-  }catch(error){
-
-    alert("Status update error: "+error.message);
-
-  }
-
-}
-
-
-// ---------------- EDIT TOURNAMENT ----------------
-
-async function editTournament(id,t){
-
-  if((t.status || "Upcoming") === "Completed"){
-    alert("Completed tournament cannot be edited.");
-    return;
-  }
-
-  const title = prompt("Tournament Name:",t.title || "");
-  if(title === null) return;
-
-  const game = prompt("Game (BGMI / Free Fire):",t.game || "BGMI");
-  if(game === null) return;
-
-  const mode = prompt("Mode (Solo / Duo / Squad):",t.mode || "Solo");
-  if(mode === null) return;
-
-  const date = prompt("Date (YYYY-MM-DD):",t.date || "");
-  if(date === null) return;
-
-  const time = prompt("Time (HH:MM):",t.time || "");
-  if(time === null) return;
-
-  const youtube = prompt("YouTube Live Link:",t.youtube || "");
-  if(youtube === null) return;
-
-  if(!title.trim() || !date.trim() || !time.trim()){
-    alert("Name, date and time cannot be empty.");
-    return;
-  }
-
-  if(!["BGMI","Free Fire"].includes(game)){
-    alert("Invalid game.");
-    return;
-  }
-
-  if(!["Solo","Duo","Squad"].includes(mode)){
-    alert("Invalid mode.");
-    return;
-  }
-
-  try{
-
-    const ref = doc(db,"tournaments",id);
-    const latest = await getDoc(ref);
-
-    if(!latest.exists()){
-      alert("Tournament not found.");
-      return;
-    }
-
-    if((latest.data().status || "Upcoming") === "Completed"){
-      alert("Completed tournament cannot be edited.");
-      return;
-    }
-
-    await updateDoc(ref,{
-      title:title.trim(),
-      game,
-      mode,
-      date:date.trim(),
-      time:time.trim(),
-      youtube:youtube.trim()
-    });
-
-    alert("Tournament details updated!");
-    await loadTournaments();
-
-  }catch(error){
-
-    alert("Edit error: "+error.message);
-
-  }
-
-}
-
-
-// ---------------- DELETE TOURNAMENT ----------------
-
-async function deleteTournament(id){
-
-  const confirmed = confirm(
-    "Delete this tournament permanently?"
-  );
-
-  if(!confirmed) return;
-
-  try{
-
-    const ref = doc(db,"tournaments",id);
-    const snap = await getDoc(ref);
-
-    if(!snap.exists()) return;
-
-    if((snap.data().status || "Upcoming") === "Completed"){
-      alert("Completed tournament cannot be deleted.");
-      return;
-    }
-
-    await deleteDoc(ref);
-
-    alert("Tournament deleted.");
-    await loadTournaments();
-
-  }catch(error){
-
-    alert("Delete error: "+error.message);
-
-  }
-
-}
-
-
-// ---------------- LOAD REGISTRATIONS ----------------
+/* REGISTRATIONS */
 
 async function loadRegistrations(){
-
-  $("pendingList").textContent = "Loading...";
-  $("approvedList").textContent = "Loading...";
-  $("rejectedList").textContent = "Loading...";
+  const list = $("registrationsList");
+  list.innerHTML = "Loading...";
 
   try{
-
     const snap = await getDocs(collection(db,"registrations"));
 
-    allRegistrations = [];
+    allRegistrations = snap.docs.map(d => ({
+      id:d.id,
+      ...d.data()
+    }));
 
-    $("pendingList").innerHTML = "";
-    $("approvedList").innerHTML = "";
-    $("rejectedList").innerHTML = "";
+    list.innerHTML = "";
 
-    snap.forEach(item=>{
-
-      const data = item.data();
-
-      const registration = {
-        id:item.id,
-        ...data,
-        status:data.status || "Pending"
-      };
-
-      allRegistrations.push(registration);
-
-      const card = document.createElement("div");
-      card.className = "registration";
-
-      const heading = document.createElement("b");
-      heading.textContent =
-        data.playerName || data.ign || "Player";
-
-      const details = document.createElement("p");
-      details.className = "details";
-      details.textContent =
-        "IGN: "+safeText(data.ign)+
-        "\nBGMI ID: "+safeText(data.bgmiId)+
-        "\nMode: "+safeText(data.mode)+
-        "\nWhatsApp: "+safeText(data.whatsapp)+
-        "\nTournament ID: "+safeText(data.tournamentId)+
-        "\nStatus: "+registration.status;
-
-      details.style.whiteSpace = "pre-line";
-
-      card.append(heading,details);
-
-      const actions = document.createElement("div");
-      actions.className = "actions";
-
-      if(registration.status === "Pending"){
-
-        const approveBtn = document.createElement("button");
-        approveBtn.className = "btn-green";
-        approveBtn.textContent = "APPROVE";
-
-        approveBtn.onclick = ()=>changeRegistrationStatus(
-          item.id,"Approved"
-        );
-
-        const rejectBtn = document.createElement("button");
-        rejectBtn.className = "btn-orange";
-        rejectBtn.textContent = "REJECT";
-
-        rejectBtn.onclick = ()=>changeRegistrationStatus(
-          item.id,"Rejected"
-        );
-
-        actions.append(approveBtn,rejectBtn);
-
-      }
-
-      const removeBtn = document.createElement("button");
-      removeBtn.className = "btn-red";
-      removeBtn.textContent = "REMOVE PLAYER";
-
-      removeBtn.onclick = ()=>removePlayer(item.id);
-
-      actions.append(removeBtn);
-      card.append(actions);
-
-      if(registration.status === "Approved"){
-        $("approvedList").append(card);
-      }else if(registration.status === "Rejected"){
-        $("rejectedList").append(card);
-      }else{
-        $("pendingList").append(card);
-      }
-
-    });
-
-    if(!$("pendingList").children.length){
-      $("pendingList").textContent = "No pending registrations.";
-    }
-
-    if(!$("approvedList").children.length){
-      $("approvedList").textContent = "No approved registrations.";
-    }
-
-    if(!$("rejectedList").children.length){
-      $("rejectedList").textContent = "No rejected registrations.";
-    }
-
-    showMessage(
-      "registrationMessage",
-      "Total registrations: "+allRegistrations.length
+    const filtered = allRegistrations.filter(r =>
+      (r.status || "Pending") === currentRegistrationTab
     );
 
-  }catch(error){
+    if(!filtered.length){
+      list.textContent = "No registrations in this section.";
+      return;
+    }
 
-    showMessage("registrationMessage","Error: "+error.message);
+    filtered.forEach(r => {
+      const card = document.createElement("div");
+      card.className = "item";
 
-    $("pendingList").textContent = "";
-    $("approvedList").textContent = "";
-    $("rejectedList").textContent = "";
+      card.innerHTML = `
+        <h3>${escapeHTML(r.playerName)}</h3>
+        <p>IGN: ${escapeHTML(r.ign)}</p>
+        <p>BGMI ID: ${escapeHTML(r.bgmiId)}</p>
+        <p>Mode: ${escapeHTML(r.mode)}</p>
+        <p>WhatsApp: ${escapeHTML(r.whatsapp)}</p>
+        <p>Tournament ID: ${escapeHTML(r.tournamentId)}</p>
+        <p class="status">Status: ${escapeHTML(r.status || "Pending")}</p>
+        <div class="row">
+          <button class="green" data-status="Approved">APPROVE</button>
+          <button class="orange" data-status="Rejected">REJECT</button>
+          <button class="secondary" data-remove="1">REMOVE</button>
+        </div>
+      `;
 
-  }
+      card.querySelectorAll("[data-status]").forEach(btn => {
+        btn.onclick = () => updateRegistration(r.id,btn.dataset.status);
+      });
 
-}
+      card.querySelector("[data-remove]").onclick = () =>
+        removeRegistration(r.id);
 
-
-// ---------------- APPROVE / REJECT ----------------
-
-async function changeRegistrationStatus(id,status){
-
-  try{
-
-    await updateDoc(doc(db,"registrations",id),{
-      status
+      list.appendChild(card);
     });
 
-    await loadRegistrations();
-
   }catch(error){
-
-    alert("Registration update error: "+error.message);
-
+    list.textContent = "Error: " + error.message;
   }
-
 }
 
+async function updateRegistration(id,status){
+  try{
+    await updateDoc(doc(db,"registrations",id),{
+      status,
+      updatedAt:serverTimestamp()
+    });
+    await loadRegistrations();
+  }catch(error){
+    alert(error.message);
+  }
+}
 
-// ---------------- REMOVE PLAYER ----------------
-
-async function removePlayer(id){
-
-  const confirmed = confirm(
-    "Are you sure you want to remove this player?"
-  );
-
-  if(!confirmed) return;
+async function removeRegistration(id){
+  if(!confirm("Remove this player registration?")) return;
 
   try{
-
     await deleteDoc(doc(db,"registrations",id));
-
-    alert("Player removed successfully.");
-
     await loadRegistrations();
-
   }catch(error){
-
-    alert("Remove error: "+error.message);
-
+    alert(error.message);
   }
-
 }
 
+/* CSV EXPORT */
 
-// ---------------- CSV EXPORT ----------------
-
-$("exportBtn").onclick = ()=>{
-
-  if(!allRegistrations.length){
-    alert("No registrations to export.");
-    return;
-  }
-
-  const headers = [
-    "Player Name",
-    "IGN",
-    "BGMI ID",
-    "Mode",
-    "WhatsApp",
-    "Tournament ID",
-    "Status"
+$("exportBtn").onclick = () => {
+  const rows = [
+    ["Player Name","IGN","BGMI ID","Mode","WhatsApp","Tournament ID","Status"]
   ];
 
-  const rows = allRegistrations.map(r=>[
-    r.playerName || "",
-    r.ign || "",
-    r.bgmiId || "",
-    r.mode || "",
-    r.whatsapp || "",
-    r.tournamentId || "",
-    r.status || "Pending"
-  ]);
+  allRegistrations.forEach(r => {
+    rows.push([
+      r.playerName,r.ign,r.bgmiId,r.mode,
+      r.whatsapp,r.tournamentId,r.status || "Pending"
+    ]);
+  });
 
-  const csv = [headers,...rows]
-    .map(row=>row.map(value=>
-      '"'+String(value).replace(/"/g,'""')+'"'
-    ).join(","))
-    .join("\n");
+  const csv = rows.map(row =>
+    row.map(value =>
+      '"' + String(value ?? "").replace(/"/g,'""') + '"'
+    ).join(",")
+  ).join("\n");
 
-  const blob = new Blob(
-    ["\uFEFF"+csv],
-    {type:"text/csv;charset=utf-8;"}
-  );
+  const blob = new Blob(["\uFEFF" + csv],{
+    type:"text/csv;charset=utf-8;"
+  });
 
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-
   a.href = url;
   a.download = "UGX-ESPORTS-Registrations.csv";
   a.click();
-
   URL.revokeObjectURL(url);
-
 };
 
+/* TAB BUTTONS */
 
-$("refreshRegistrations").onclick = loadRegistrations;
+document.querySelectorAll("[data-tournament-tab]").forEach(btn => {
+  btn.onclick = async () => {
+    currentTournamentTab = btn.dataset.tournamentTab;
+    await loadTournaments();
+  };
+});
+
+document.querySelectorAll("[data-reg-tab]").forEach(btn => {
+  btn.onclick = async () => {
+    currentRegistrationTab = btn.dataset.regTab;
+    await loadRegistrations();
+  };
+});
 
 </script>
-
 </body>
 </html>
