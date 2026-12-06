@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,1184 +7,945 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif;padding:18px}
-h1,h2{color:#f33}
-.box{max-width:850px;margin:20px auto;background:#181818;padding:20px;border:1px solid #444;border-radius:12px}
-input,select,button{width:100%;padding:12px;margin:7px 0;border-radius:6px}
-input,select{background:#222;color:white;border:1px solid #555}
-button{background:#e22;color:white;border:0;font-weight:bold;cursor:pointer}
-.secondary{background:#444}
-.delete{background:#8b1515}
-.edit{background:#a34b00}
-.card{background:#222;padding:14px;margin:12px 0;border-radius:8px;border-left:3px solid #e22;overflow-wrap:anywhere}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.actions button{flex:1;min-width:100px}
-#dashboard{display:none}
-#message{overflow-wrap:anywhere;color:#ddd}
-.section-title{color:#f33;margin-top:25px}
-.empty{color:#aaa;padding:10px}
-a{color:#ff5555}
-.small{color:#aaa;font-size:13px}
+body{
+  margin:0;
+  background:#090909;
+  color:#fff;
+  font-family:Arial,sans-serif;
+}
+header{
+  background:#151515;
+  padding:18px;
+  text-align:center;
+  border-bottom:2px solid #e50914;
+}
+header h1{
+  margin:0;
+  color:#e50914;
+  letter-spacing:2px;
+}
+header p{color:#aaa;margin:7px 0 0}
+.container{max-width:1100px;margin:auto;padding:16px}
+.card{
+  background:#171717;
+  border:1px solid #333;
+  border-radius:12px;
+  padding:16px;
+  margin:14px 0;
+}
+h2{color:#e50914;margin-top:0}
+h3{margin:8px 0;color:#fff}
+input,select,button{
+  width:100%;
+  padding:12px;
+  margin:6px 0;
+  border-radius:7px;
+  border:1px solid #444;
+  background:#0d0d0d;
+  color:white;
+  font-size:15px;
+}
+button{
+  background:#e50914;
+  border:0;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.btn-secondary{background:#444}
+.btn-green{background:#168a45}
+.btn-blue{background:#1769aa}
+.btn-orange{background:#b66a00}
+.btn-red{background:#b00020}
+.small-btn{
+  width:auto;
+  padding:9px 12px;
+  margin:4px;
+  font-size:13px;
+}
+.status{
+  display:inline-block;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+  margin:7px 0;
+}
+.upcoming{background:#755000;color:#fff}
+.live{background:#a00000;color:#fff}
+.completed{background:#176b39;color:#fff}
+.section-title{
+  border-left:4px solid #e50914;
+  padding-left:10px;
+  margin-top:28px;
+}
+.details{color:#bbb;line-height:1.7;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:5px}
+.actions button{flex:1;min-width:110px}
+.message{color:#aaa;font-size:14px}
+.hidden{display:none!important}
+hr{border:0;border-top:1px solid #333;margin:18px 0}
+a{color:#ff4545}
+.registration{
+  background:#101010;
+  border:1px solid #333;
+  padding:12px;
+  border-radius:8px;
+  margin:10px 0;
+  overflow-wrap:anywhere;
+}
+footer{text-align:center;color:#777;padding:25px}
 </style>
 </head>
 
 <body>
 
-<div class="box" id="loginBox">
-<h1>UGX ESPORTS</h1>
-<h2>ADMIN LOGIN</h2>
-<input id="email" type="email" placeholder="Admin Email">
-<input id="password" type="password" placeholder="Password">
-<button id="loginBtn">LOGIN</button>
-<p id="message"></p>
+<header>
+  <h1>UGX ESPORTS</h1>
+  <p>ADMIN CONTROL PANEL</p>
+</header>
+
+<div class="container">
+
+  <!-- LOGIN -->
+  <div class="card" id="loginBox">
+    <h2>Admin Login</h2>
+    <input id="email" type="email" placeholder="Admin Email">
+    <input id="password" type="password" placeholder="Password">
+    <button id="loginBtn">LOGIN</button>
+    <p id="loginMessage" class="message"></p>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="hidden">
+
+    <div class="card">
+      <h2>Welcome Admin</h2>
+      <p class="message" id="adminEmail"></p>
+      <button class="btn-secondary" id="logoutBtn">LOGOUT</button>
+      <hr>
+      <h3>WhatsApp Channel</h3>
+      <p>
+        <a href="https://whatsapp.com/channel/0029Vb9bXim9mrGY5sf5vU3a"
+           target="_blank">
+          UGX ESPORTS WhatsApp Channel
+        </a>
+      </p>
+    </div>
+
+    <!-- CREATE TOURNAMENT -->
+    <div class="card">
+      <h2>Create Tournament</h2>
+
+      <select id="tGame">
+        <option value="BGMI">BGMI</option>
+        <option value="Free Fire">Free Fire</option>
+      </select>
+
+      <input id="tName" placeholder="Tournament Name">
+
+      <select id="tMode">
+        <option value="Solo">Solo</option>
+        <option value="Duo">Duo</option>
+        <option value="Squad">Squad</option>
+      </select>
+
+      <input id="tDate" type="date">
+      <input id="tTime" type="time">
+      <input id="tYoutube" type="url" placeholder="YouTube Live Link (optional)">
+
+      <select id="tStatus">
+        <option value="Upcoming">Upcoming</option>
+        <option value="Live">Live</option>
+      </select>
+
+      <button id="createBtn">CREATE TOURNAMENT</button>
+      <p id="tMessage" class="message"></p>
+    </div>
+
+    <!-- TOURNAMENT SECTIONS -->
+    <h2 class="section-title">Tournament Management</h2>
+
+    <h3 class="section-title">🟡 UPCOMING TOURNAMENTS</h3>
+    <div id="upcomingList"></div>
+
+    <h3 class="section-title">🔴 LIVE TOURNAMENTS</h3>
+    <div id="liveList"></div>
+
+    <h3 class="section-title">🟢 COMPLETED TOURNAMENTS</h3>
+    <div id="completedList"></div>
+
+    <!-- REGISTRATIONS -->
+    <h2 class="section-title">Player Registrations</h2>
+
+    <div class="card">
+      <button class="btn-secondary" id="refreshRegistrations">
+        REFRESH REGISTRATIONS
+      </button>
+      <button class="btn-green" id="exportBtn">
+        EXPORT REGISTRATIONS CSV
+      </button>
+      <p id="registrationMessage" class="message"></p>
+    </div>
+
+    <h3 class="section-title">Pending Players</h3>
+    <div id="pendingList"></div>
+
+    <h3 class="section-title">Approved Players</h3>
+    <div id="approvedList"></div>
+
+    <h3 class="section-title">Rejected Players</h3>
+    <div id="rejectedList"></div>
+
+  </div>
 </div>
 
-<div id="dashboard">
-
-<div class="box">
-<h1>UGX ESPORTS</h1>
-<h2>ADMIN DASHBOARD</h2>
-<button class="secondary" id="logoutBtn">LOGOUT</button>
-<p>Permanent WhatsApp Channel:</p>
-<a id="whatsappLink" target="_blank" rel="noopener">
-Join UGX ESPORTS WhatsApp Channel
-</a>
-</div>
-
-<div class="box">
-<h2>Create Tournament</h2>
-
-<label>Choose Game</label>
-<select id="tGame">
-<option value="BGMI">BGMI</option>
-<option value="Free Fire">Free Fire</option>
-</select>
-
-<input id="tName" placeholder="Tournament Name">
-
-<label>Choose Mode</label>
-<select id="tMode">
-<option value="Solo">Solo</option>
-<option value="Duo">Duo</option>
-<option value="Squad">Squad</option>
-</select>
-
-<label>Tournament Date</label>
-<input id="tDate" type="date">
-
-<label>Tournament Time</label>
-<input id="tTime" type="time">
-
-<label>YouTube Live Link (optional)</label>
-<input id="tYoutube" type="url" placeholder="https://youtube.com/live/...">
-
-<label>Tournament Status</label>
-<select id="tStatus">
-<option value="Upcoming">Upcoming</option>
-<option value="Live">Live</option>
-<option value="Completed">Completed</option>
-</select>
-
-<button id="createBtn">CREATE TOURNAMENT</button>
-<p id="tMessage"></p>
-</div>
-
-<div class="box">
-<h2>Tournaments</h2>
-<button class="secondary" id="refreshT">REFRESH TOURNAMENTS</button>
-<div id="tournamentsList">Loading...</div>
-</div>
-
-<div class="box">
-<h2>Player Registrations</h2>
-<button class="secondary" id="refreshR">REFRESH PLAYERS</button>
-<button class="secondary" id="csvBtn">EXPORT CSV</button>
-
-<h3 class="section-title">PENDING PLAYERS</h3>
-<div id="pendingList"></div>
-
-<h3 class="section-title">APPROVED PLAYERS</h3>
-<div id="approvedList"></div>
-
-<h3 class="section-title">REJECTED PLAYERS</h3>
-<div id="rejectedList"></div>
-</div>
-
-</div>
+<footer>UGX ESPORTS © 2026</footer>
 
 <script type="module">
 
-import {initializeApp}
+import { initializeApp }
 from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
 import {
- getAuth,
- signInWithEmailAndPassword,
- signOut,
- sendEmailVerification
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs,
+  getDoc,
+  doc,
+  updateDoc,
+  deleteDoc,
+  serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 import {
- getFirestore,
- doc,
- getDoc,
- collection,
- getDocs,
- addDoc,
- updateDoc,
- deleteDoc
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-const WHATSAPP_CHANNEL_LINK =
-"https://whatsapp.com/channel/0029Vb9bXim9mrGY5sf5vU3a";
 
-const app=initializeApp({
- apiKey:"AIzaSyB8mFqVYjMRvDsh1q7n3LC9_vPmvil1ubU",
- authDomain:"ugxesports.firebaseapp.com",
- projectId:"ugxesports",
- storageBucket:"ugxesports.firebasestorage.app",
- messagingSenderId:"792548774605",
- appId:"1:792548774605:web:41ed54ca1d3a79dd748f84"
-});
+const firebaseConfig = {
+  apiKey: "AIzaSyB8mFqVYjMRvDsh1q7n3LC9_vPmvil1ubY",
+  authDomain: "ugxesports.firebaseapp.com",
+  projectId: "ugxesports",
+  storageBucket: "ugxesports.firebasestorage.app",
+  messagingSenderId: "792548774605",
+  appId: "1:792548774605:web:41ed54ca1d3a79dd748f84"
+};
 
-const auth=getAuth(app);
-const db=getFirestore(app);
-const $=id=>document.getElementById(id);
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
 
-let registrations=[];
+const $ = id => document.getElementById(id);
 
-$("whatsappLink").href=WHATSAPP_CHANNEL_LINK;
+let allRegistrations = [];
 
-function showMessage(message){
- $("message").textContent=message;
+function showMessage(id,message){
+  $(id).textContent = message;
 }
 
-// ADMIN VERIFICATION
+function safeText(value){
+  return String(value ?? "");
+}
+
+
+// ---------------- ADMIN AUTH ----------------
 
 async function verifyAdmin(user){
 
- await user.reload();
+  if(!user.emailVerified){
+    throw new Error("Please verify your admin email first.");
+  }
 
- if(!user.emailVerified){
-   await sendEmailVerification(user);
-   showMessage("Please verify your email. Verification link sent.");
-   return false;
- }
+  await user.getIdToken(true);
 
- const adminDoc=await getDoc(doc(db,"admins",user.uid));
+  const adminRef = doc(db,"admins",user.uid);
+  const adminSnap = await getDoc(adminRef);
 
- if(!adminDoc.exists() || adminDoc.data().role!=="admin"){
-   showMessage("Access denied.");
-   return false;
- }
+  if(!adminSnap.exists() || adminSnap.data().role !== "admin"){
+    throw new Error("You are not an authorized admin.");
+  }
 
- $("loginBox").style.display="none";
- $("dashboard").style.display="block";
-
- await loadTournaments();
- await loadRegistrations();
-
- return true;
+  return true;
 }
 
-// LOGIN
 
-$("loginBtn").onclick=async()=>{
- try{
-   showMessage("Checking login...");
+$("loginBtn").onclick = async()=>{
 
-   const result=await signInWithEmailAndPassword(
-     auth,
-     $("email").value.trim(),
-     $("password").value
-   );
+  const email = $("email").value.trim();
+  const password = $("password").value;
 
-   await verifyAdmin(result.user);
+  if(!email || !password){
+    showMessage("loginMessage","Enter email and password.");
+    return;
+  }
 
- }catch(error){
-   showMessage("Login error: "+error.message);
- }
+  $("loginBtn").disabled = true;
+  showMessage("loginMessage","Checking login...");
+
+  try{
+
+    const result = await signInWithEmailAndPassword(
+      auth,email,password
+    );
+
+    await verifyAdmin(result.user);
+
+    showMessage("loginMessage","Login successful!");
+
+  }catch(error){
+
+    showMessage("loginMessage","Login error: "+error.message);
+
+    if(auth.currentUser){
+      await signOut(auth);
+    }
+
+  }finally{
+    $("loginBtn").disabled = false;
+  }
 };
 
-// LOGOUT
 
-$("logoutBtn").onclick=async()=>{
- try{
-   await signOut(auth);
-   $("dashboard").style.display="none";
-   $("loginBox").style.display="block";
-   $("password").value="";
-   showMessage("Logged out.");
- }catch(error){
-   alert("Logout error: "+error.message);
- }
-};
+onAuthStateChanged(auth,async user=>{
 
-// CREATE TOURNAMENT
+  if(!user){
+    $("loginBox").classList.remove("hidden");
+    $("dashboard").classList.add("hidden");
+    return;
+  }
 
-$("createBtn").onclick=async()=>{
+  try{
 
- const game=$("tGame").value;
- const title=$("tName").value.trim();
- const mode=$("tMode").value;
- const date=$("tDate").value;
- const time=$("tTime").value;
- const youtubeLink=$("tYoutube").value.trim();
- const status=$("tStatus").value;
+    await verifyAdmin(user);
 
- if(!title||!date||!time){
-   $("tMessage").textContent="Fill all required details.";
-   return;
- }
+    $("loginBox").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+    $("adminEmail").textContent = user.email || "";
 
- if(youtubeLink && !/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(youtubeLink)){
-   $("tMessage").textContent="Enter a valid YouTube link.";
-   return;
- }
+    await loadTournaments();
+    await loadRegistrations();
 
- try{
+  }catch(error){
 
-   await addDoc(collection(db,"tournaments"),{
-     game,
-     title,
-     mode,
-     date,
-     time,
-     youtubeLink,
-     status,
-     type:"Free",
-     createdAt:Date.now()
-   });
+    showMessage("loginMessage",error.message);
+    await signOut(auth);
 
-   $("tMessage").textContent="Tournament created successfully!";
-
-   $("tName").value="";
-   $("tDate").value="";
-   $("tTime").value="";
-   $("tYoutube").value="";
-   $("tStatus").value="Upcoming";
-
-   await loadTournaments();
-
- }catch(error){
-   $("tMessage").textContent="Error: "+error.message;
- }
-};
-
-// LOAD TOURNAMENTS
-
-async function loadTournaments(){
-
- $("tournamentsList").textContent="Loading...";
-
- try{
-
-   const snap=await getDocs(collection(db,"tournaments"));
-   $("tournamentsList").innerHTML="";
-
-   if(snap.empty){
-     $("tournamentsList").textContent="No tournaments yet.";
-     return;
-   }
-
-   snap.forEach(item=>{
-
-     const t=item.data();
-     const card=document.createElement("div");
-     card.className="card";
-
-     const title=document.createElement("b");
-     title.textContent=t.title||"Untitled tournament";
-
-     const details=document.createElement("p");
-     details.textContent=
-       "Game: "+(t.game||"BGMI")+
-       "\nMode: "+(t.mode||"")+
-       "\nDate: "+(t.date||"")+
-       "\nTime: "+(t.time||"")+
-       "\nStatus: "+(t.status||"Upcoming");
-
-     details.style.whiteSpace="pre-line";
-
-     card.append(title,details);
-
-     if(t.youtubeLink){
-       const live=document.createElement("p");
-       const link=document.createElement("a");
-       link.href=t.youtubeLink;
-       link.target="_blank";
-       link.rel="noopener";
-       link.textContent="OPEN YOUTUBE LIVE";
-       live.append(link);
-       card.append(live);
-     }
-
-     const wa=document.createElement("p");
-     const waLink=document.createElement("a");
-     waLink.href=WHATSAPP_CHANNEL_LINK;
-     waLink.target="_blank";
-     waLink.rel="noopener";
-     waLink.textContent="JOIN WHATSAPP CHANNEL";
-     wa.append(waLink);
-     card.append(wa);
-
-     const actions=document.createElement("div");
-     actions.className="actions";
-
-     const editBtn=document.createElement("button");
-     editBtn.className="edit";
-     editBtn.textContent="EDIT TOURNAMENT";
-     editBtn.onclick=()=>editTournament(item.id,t);
-
-     const deleteBtn=document.createElement("button");
-     deleteBtn.textContent="DELETE TOURNAMENT";
-     deleteBtn.className="delete";
-
-     deleteBtn.onclick=async()=>{
-
-       if(!confirm("Delete this tournament? Existing registrations will remain."))return;
-
-       try{
-         await deleteDoc(doc(db,"tournaments",item.id));
-         alert("Tournament deleted.");
-         await loadTournaments();
-       }catch(error){
-         alert("Delete error: "+error.message);
-       }
-     };
-
-     actions.append(editBtn,deleteBtn);
-     card.append(actions);
-     $("tournamentsList").append(card);
-
-   });
-
- }catch(error){
-   $("tournamentsList").textContent="Error: "+error.message;
- }
-}
-
-// EDIT TOURNAMENT
-
-async function editTournament(id,t){
-
- const game=prompt("Game: BGMI or Free Fire",t.game||"BGMI");
- if(game===null)return;
-
- const cleanGame=game.trim().toLowerCase();
- if(!["bgmi","free fire"].includes(cleanGame)){
-   alert("Game must be BGMI or Free Fire.");
-   return;
- }
-
- const title=prompt("Tournament Name:",t.title||"");
- if(title===null)return;
-
- const mode=prompt("Mode: Solo, Duo or Squad",t.mode||"Solo");
- if(mode===null)return;
-
- const cleanMode=mode.trim();
- if(!["Solo","Duo","Squad"].includes(cleanMode)){
-   alert("Mode must be Solo, Duo or Squad.");
-   return;
- }
-
- const date=prompt("Tournament Date (YYYY-MM-DD):",t.date||"");
- if(date===null)return;
-
- const time=prompt("Tournament Time (HH:MM):",t.time||"");
- if(time===null)return;
-
- const youtubeLink=prompt("YouTube Live Link (leave blank to remove):",t.youtubeLink||"");
- if(youtubeLink===null)return;
-
- if(youtubeLink.trim() &&
-    !/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(youtubeLink.trim())){
-   alert("Enter a valid YouTube link.");
-   return;
- }
-
- const status=prompt("Status: Upcoming, Live or Completed",t.status||"Upcoming");
- if(status===null)return;
-
- const cleanStatus=status.trim();
- if(!["Upcoming","Live","Completed"].includes(cleanStatus)){
-   alert("Invalid tournament status.");
-   return;
- }
-
- if(!title.trim()||!date.trim()||!time.trim()){
-   alert("Name, date and time are required.");
-   return;
- }
-
- try{
-
-   await updateDoc(doc(db,"tournaments",id),{
-     game:cleanGame==="bgmi"?"BGMI":"Free Fire",
-     title:title.trim(),
-     mode:cleanMode,
-     date:date.trim(),
-     time:time.trim(),
-     youtubeLink:youtubeLink.trim(),
-     status:cleanStatus,
-     updatedAt:Date.now()
-   });
-
-   alert("Tournament updated successfully!");
-   await loadTournaments();
-
- }catch(error){
-   alert("Edit error: "+error.message);
- }
-}
-
-// PLAYER CARD
-
-function createPlayerCard(r){
-
- const card=document.createElement("div");
- card.className="card";
-
- const info=document.createElement("div");
-
- info.textContent=
-   "Player: "+(r.playerName||"")+
-   "\nBGMI / Game ID: "+(r.bgmiId||"")+
-   "\nIGN: "+(r.ign||"")+
-   "\nMode: "+(r.mode||"")+
-   "\nWhatsApp: "+(r.whatsapp||"")+
-   "\nTournament ID: "+(r.tournamentId||"")+
-   "\nStatus: "+(r.status||"Pending");
-
- info.style.whiteSpace="pre-line";
- card.append(info);
-
- if((r.status||"Pending")==="Pending"){
-
-   const actions=document.createElement("div");
-   actions.className="actions";
-
-   const approve=document.createElement("button");
-   approve.textContent="APPROVE";
-   approve.onclick=()=>changeStatus(r.id,"Approved");
-
-   const reject=document.createElement("button");
-   reject.textContent="REJECT";
-   reject.className="secondary";
-   reject.onclick=()=>changeStatus(r.id,"Rejected");
-
-   actions.append(approve,reject);
-   card.append(actions);
- }
-
- return card;
-}
-
-// LOAD REGISTRATIONS
-
-async function loadRegistrations(){
-
- $("pendingList").textContent="Loading...";
- $("approvedList").textContent="Loading...";
- $("rejectedList").textContent="Loading...";
-
- try{
-
-   const snap=await getDocs(collection(db,"registrations"));
-
-   registrations=snap.docs.map(d=>({
-     id:d.id,
-     ...d.data()
-   }));
-
-   $("pendingList").innerHTML="";
-   $("approvedList").innerHTML="";
-   $("rejectedList").innerHTML="";
-
-   const groups={Pending:[],Approved:[],Rejected:[]};
-
-   registrations.forEach(r=>{
-     const status=r.status||"Pending";
-     if(groups[status])groups[status].push(r);
-     else groups.Pending.push(r);
-   });
-
-   function renderGroup(list,container){
-     if(list.length===0){
-       container.innerHTML='<p class="empty">No players here.</p>';
-       return;
-     }
-     list.forEach(r=>container.append(createPlayerCard(r)));
-   }
-
-   renderGroup(groups.Pending,$("pendingList"));
-   renderGroup(groups.Approved,$("approvedList"));
-   renderGroup(groups.Rejected,$("rejectedList"));
-
- }catch(error){
-   $("pendingList").textContent="Error: "+error.message;
-   $("approvedList").textContent="Error loading players.";
-   $("rejectedList").textContent="Error loading players.";
- }
-}
-
-// CHANGE PLAYER STATUS
-
-async function changeStatus(id,status){
-
- try{
-   await updateDoc(doc(db,"registrations",id),{
-     status,
-     reviewedAt:Date.now()
-   });
-
-   alert("Player status: "+status);
-   await loadRegistrations();
-
- }catch(error){
-   alert("Error: "+error.message);
- }
-}
-
-// REFRESH BUTTONS
-
-$("refreshT").onclick=loadTournaments;
-$("refreshR").onclick=loadRegistrations;
-
-// CSV EXPORT
-
-$("csvBtn").onclick=()=>{
-
- if(registrations.length===0){
-   alert("No registrations to export.");
-   return;
- }
-
- const fields=[
-   "playerName","bgmiId","ign","mode",
-   "whatsapp","tournamentId","status"
- ];
-
- const quote=value=>
-   '"'+String(value??"").replace(/"/g,'""')+'"';
-
- const rows=[fields.join(",")];
-
- registrations.forEach(r=>{
-   rows.push(fields.map(f=>
-     quote(f==="status"?(r.status||"Pending"):r[f])
-   ).join(","));
- });
-
- const blob=new Blob(
-   [rows.join("\n")],
-   {type:"text/csv;charset=utf-8"}
- );
-
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="UGX-ESPORTS-Registrations.csv";
- a.click();
- URL.revokeObjectURL(url);
-};
-
-</script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UGX ESPORTS Admin Dashboard</title>
-
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif;padding:18px}
-h1,h2{color:#f33}
-.box{max-width:850px;margin:20px auto;background:#181818;padding:20px;border:1px solid #444;border-radius:12px}
-input,select,button{width:100%;padding:12px;margin:7px 0;border-radius:6px}
-input,select{background:#222;color:white;border:1px solid #555}
-button{background:#e22;color:white;border:0;font-weight:bold;cursor:pointer}
-.secondary{background:#444}
-.delete{background:#8b1515}
-.edit{background:#a34b00}
-.card{background:#222;padding:14px;margin:12px 0;border-radius:8px;border-left:3px solid #e22;overflow-wrap:anywhere}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.actions button{flex:1;min-width:100px}
-#dashboard{display:none}
-#message{overflow-wrap:anywhere;color:#ddd}
-.section-title{color:#f33;margin-top:25px}
-.empty{color:#aaa;padding:10px}
-a{color:#ff5555}
-.small{color:#aaa;font-size:13px}
-</style>
-</head>
-
-<body>
-
-<div class="box" id="loginBox">
-<h1>UGX ESPORTS</h1>
-<h2>ADMIN LOGIN</h2>
-<input id="email" type="email" placeholder="Admin Email">
-<input id="password" type="password" placeholder="Password">
-<button id="loginBtn">LOGIN</button>
-<p id="message"></p>
-</div>
-
-<div id="dashboard">
-
-<div class="box">
-<h1>UGX ESPORTS</h1>
-<h2>ADMIN DASHBOARD</h2>
-<button class="secondary" id="logoutBtn">LOGOUT</button>
-<p>Permanent WhatsApp Channel:</p>
-<a id="whatsappLink" target="_blank" rel="noopener">
-Join UGX ESPORTS WhatsApp Channel
-</a>
-</div>
-
-<div class="box">
-<h2>Create Tournament</h2>
-
-<label>Choose Game</label>
-<select id="tGame">
-<option value="BGMI">BGMI</option>
-<option value="Free Fire">Free Fire</option>
-</select>
-
-<input id="tName" placeholder="Tournament Name">
-
-<label>Choose Mode</label>
-<select id="tMode">
-<option value="Solo">Solo</option>
-<option value="Duo">Duo</option>
-<option value="Squad">Squad</option>
-</select>
-
-<label>Tournament Date</label>
-<input id="tDate" type="date">
-
-<label>Tournament Time</label>
-<input id="tTime" type="time">
-
-<label>YouTube Live Link (optional)</label>
-<input id="tYoutube" type="url" placeholder="https://youtube.com/live/...">
-
-<label>Tournament Status</label>
-<select id="tStatus">
-<option value="Upcoming">Upcoming</option>
-<option value="Live">Live</option>
-<option value="Completed">Completed</option>
-</select>
-
-<button id="createBtn">CREATE TOURNAMENT</button>
-<p id="tMessage"></p>
-</div>
-
-<div class="box">
-<h2>Tournaments</h2>
-<button class="secondary" id="refreshT">REFRESH TOURNAMENTS</button>
-<div id="tournamentsList">Loading...</div>
-</div>
-
-<div class="box">
-<h2>Player Registrations</h2>
-<button class="secondary" id="refreshR">REFRESH PLAYERS</button>
-<button class="secondary" id="csvBtn">EXPORT CSV</button>
-
-<h3 class="section-title">PENDING PLAYERS</h3>
-<div id="pendingList"></div>
-
-<h3 class="section-title">APPROVED PLAYERS</h3>
-<div id="approvedList"></div>
-
-<h3 class="section-title">REJECTED PLAYERS</h3>
-<div id="rejectedList"></div>
-</div>
-
-</div>
-
-<script type="module">
-
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-
-import {
- getAuth,
- signInWithEmailAndPassword,
- signOut,
- sendEmailVerification
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-import {
- getFirestore,
- doc,
- getDoc,
- collection,
- getDocs,
- addDoc,
- updateDoc,
- deleteDoc
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-const WHATSAPP_CHANNEL_LINK =
-"https://whatsapp.com/channel/0029Vb9bXim9mrGY5sf5vU3a";
-
-const app=initializeApp({
- apiKey:"AIzaSyB8mFqVYjMRvDsh1q7n3LC9_vPmvil1ubU",
- authDomain:"ugxesports.firebaseapp.com",
- projectId:"ugxesports",
- storageBucket:"ugxesports.firebasestorage.app",
- messagingSenderId:"792548774605",
- appId:"1:792548774605:web:41ed54ca1d3a79dd748f84"
+  }
 });
 
-const auth=getAuth(app);
-const db=getFirestore(app);
-const $=id=>document.getElementById(id);
 
-let registrations=[];
-
-$("whatsappLink").href=WHATSAPP_CHANNEL_LINK;
-
-function showMessage(message){
- $("message").textContent=message;
-}
-
-// ADMIN VERIFICATION
-
-async function verifyAdmin(user){
-
- await user.reload();
-
- if(!user.emailVerified){
-   await sendEmailVerification(user);
-   showMessage("Please verify your email. Verification link sent.");
-   return false;
- }
-
- const adminDoc=await getDoc(doc(db,"admins",user.uid));
-
- if(!adminDoc.exists() || adminDoc.data().role!=="admin"){
-   showMessage("Access denied.");
-   return false;
- }
-
- $("loginBox").style.display="none";
- $("dashboard").style.display="block";
-
- await loadTournaments();
- await loadRegistrations();
-
- return true;
-}
-
-// LOGIN
-
-$("loginBtn").onclick=async()=>{
- try{
-   showMessage("Checking login...");
-
-   const result=await signInWithEmailAndPassword(
-     auth,
-     $("email").value.trim(),
-     $("password").value
-   );
-
-   await verifyAdmin(result.user);
-
- }catch(error){
-   showMessage("Login error: "+error.message);
- }
+$("logoutBtn").onclick = async()=>{
+  await signOut(auth);
 };
 
-// LOGOUT
 
-$("logoutBtn").onclick=async()=>{
- try{
-   await signOut(auth);
-   $("dashboard").style.display="none";
-   $("loginBox").style.display="block";
-   $("password").value="";
-   showMessage("Logged out.");
- }catch(error){
-   alert("Logout error: "+error.message);
- }
+// ---------------- CREATE TOURNAMENT ----------------
+
+$("createBtn").onclick = async()=>{
+
+  const title = $("tName").value.trim();
+  const game = $("tGame").value;
+  const mode = $("tMode").value;
+  const date = $("tDate").value;
+  const time = $("tTime").value;
+  const youtube = $("tYoutube").value.trim();
+  const status = $("tStatus").value;
+
+  if(!title || !date || !time){
+    showMessage("tMessage","Please enter tournament name, date and time.");
+    return;
+  }
+
+  try{
+
+    await addDoc(collection(db,"tournaments"),{
+
+      game,
+      title,
+      mode,
+      date,
+      time,
+      youtube,
+      status,
+      createdAt: serverTimestamp()
+
+    });
+
+    $("tName").value = "";
+    $("tDate").value = "";
+    $("tTime").value = "";
+    $("tYoutube").value = "";
+
+    showMessage("tMessage","Tournament created successfully!");
+
+    await loadTournaments();
+
+  }catch(error){
+
+    showMessage("tMessage","Error: "+error.message);
+
+  }
+
 };
 
-// CREATE TOURNAMENT
 
-$("createBtn").onclick=async()=>{
-
- const game=$("tGame").value;
- const title=$("tName").value.trim();
- const mode=$("tMode").value;
- const date=$("tDate").value;
- const time=$("tTime").value;
- const youtubeLink=$("tYoutube").value.trim();
- const status=$("tStatus").value;
-
- if(!title||!date||!time){
-   $("tMessage").textContent="Fill all required details.";
-   return;
- }
-
- if(youtubeLink && !/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(youtubeLink)){
-   $("tMessage").textContent="Enter a valid YouTube link.";
-   return;
- }
-
- try{
-
-   await addDoc(collection(db,"tournaments"),{
-     game,
-     title,
-     mode,
-     date,
-     time,
-     youtubeLink,
-     status,
-     type:"Free",
-     createdAt:Date.now()
-   });
-
-   $("tMessage").textContent="Tournament created successfully!";
-
-   $("tName").value="";
-   $("tDate").value="";
-   $("tTime").value="";
-   $("tYoutube").value="";
-   $("tStatus").value="Upcoming";
-
-   await loadTournaments();
-
- }catch(error){
-   $("tMessage").textContent="Error: "+error.message;
- }
-};
-
-// LOAD TOURNAMENTS
+// ---------------- LOAD TOURNAMENTS ----------------
 
 async function loadTournaments(){
 
- $("tournamentsList").textContent="Loading...";
+  $("upcomingList").textContent = "Loading...";
+  $("liveList").textContent = "Loading...";
+  $("completedList").textContent = "Loading...";
 
- try{
+  try{
 
-   const snap=await getDocs(collection(db,"tournaments"));
-   $("tournamentsList").innerHTML="";
+    const snap = await getDocs(collection(db,"tournaments"));
 
-   if(snap.empty){
-     $("tournamentsList").textContent="No tournaments yet.";
-     return;
-   }
+    $("upcomingList").innerHTML = "";
+    $("liveList").innerHTML = "";
+    $("completedList").innerHTML = "";
 
-   snap.forEach(item=>{
+    snap.forEach(item=>{
 
-     const t=item.data();
-     const card=document.createElement("div");
-     card.className="card";
+      const t = item.data();
+      const id = item.id;
 
-     const title=document.createElement("b");
-     title.textContent=t.title||"Untitled tournament";
+      // Old tournaments without status are treated as Upcoming.
+      const status = t.status || "Upcoming";
 
-     const details=document.createElement("p");
-     details.textContent=
-       "Game: "+(t.game||"BGMI")+
-       "\nMode: "+(t.mode||"")+
-       "\nDate: "+(t.date||"")+
-       "\nTime: "+(t.time||"")+
-       "\nStatus: "+(t.status||"Upcoming");
+      const card = document.createElement("div");
+      card.className = "card";
 
-     details.style.whiteSpace="pre-line";
+      const title = document.createElement("h3");
+      title.textContent = t.title || "Untitled Tournament";
 
-     card.append(title,details);
+      const badge = document.createElement("span");
+      badge.className = "status " +
+        (status === "Live" ? "live" :
+         status === "Completed" ? "completed" : "upcoming");
 
-     if(t.youtubeLink){
-       const live=document.createElement("p");
-       const link=document.createElement("a");
-       link.href=t.youtubeLink;
-       link.target="_blank";
-       link.rel="noopener";
-       link.textContent="OPEN YOUTUBE LIVE";
-       live.append(link);
-       card.append(live);
-     }
+      badge.textContent = status.toUpperCase();
 
-     const wa=document.createElement("p");
-     const waLink=document.createElement("a");
-     waLink.href=WHATSAPP_CHANNEL_LINK;
-     waLink.target="_blank";
-     waLink.rel="noopener";
-     waLink.textContent="JOIN WHATSAPP CHANNEL";
-     wa.append(waLink);
-     card.append(wa);
+      const details = document.createElement("p");
+      details.className = "details";
+      details.textContent =
+        "Game: "+(t.game || "BGMI")+
+        " | Mode: "+(t.mode || "")+
+        "\nDate: "+(t.date || "")+
+        " | Time: "+(t.time || "");
 
-     const actions=document.createElement("div");
-     actions.className="actions";
+      details.style.whiteSpace = "pre-line";
 
-     const editBtn=document.createElement("button");
-     editBtn.className="edit";
-     editBtn.textContent="EDIT TOURNAMENT";
-     editBtn.onclick=()=>editTournament(item.id,t);
+      card.append(title,badge,details);
 
-     const deleteBtn=document.createElement("button");
-     deleteBtn.textContent="DELETE TOURNAMENT";
-     deleteBtn.className="delete";
+      if(t.youtube){
 
-     deleteBtn.onclick=async()=>{
+        const link = document.createElement("a");
+        link.href = t.youtube;
+        link.target = "_blank";
+        link.textContent = "Open YouTube Link";
+        card.append(link);
 
-       if(!confirm("Delete this tournament? Existing registrations will remain."))return;
+      }
 
-       try{
-         await deleteDoc(doc(db,"tournaments",item.id));
-         alert("Tournament deleted.");
-         await loadTournaments();
-       }catch(error){
-         alert("Delete error: "+error.message);
-       }
-     };
+      const actions = document.createElement("div");
+      actions.className = "actions";
 
-     actions.append(editBtn,deleteBtn);
-     card.append(actions);
-     $("tournamentsList").append(card);
+      if(status === "Upcoming"){
 
-   });
+        const liveBtn = document.createElement("button");
+        liveBtn.className = "btn-red";
+        liveBtn.textContent = "GO LIVE";
 
- }catch(error){
-   $("tournamentsList").textContent="Error: "+error.message;
- }
+        liveBtn.onclick = ()=>setTournamentStatus(
+          id,"Live"
+        );
+
+        actions.append(liveBtn);
+
+      }
+
+      if(status === "Live"){
+
+        const upcomingBtn = document.createElement("button");
+        upcomingBtn.className = "btn-blue";
+        upcomingBtn.textContent = "MOVE TO UPCOMING";
+
+        upcomingBtn.onclick = ()=>setTournamentStatus(
+          id,"Upcoming"
+        );
+
+        const completeBtn = document.createElement("button");
+        completeBtn.className = "btn-green";
+        completeBtn.textContent = "MARK COMPLETED";
+
+        completeBtn.onclick = ()=>{
+          const confirmed = confirm(
+            "Are you sure? Completed tournament cannot be reactivated or deleted."
+          );
+
+          if(confirmed){
+            setTournamentStatus(id,"Completed");
+          }
+        };
+
+        actions.append(upcomingBtn,completeBtn);
+
+      }
+
+      // Completed tournaments are locked in the dashboard.
+      if(status !== "Completed"){
+
+        const editBtn = document.createElement("button");
+        editBtn.className = "btn-secondary";
+        editBtn.textContent = "EDIT DETAILS";
+        editBtn.onclick = ()=>editTournament(id,t);
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.className = "btn-red";
+        deleteBtn.textContent = "DELETE";
+        deleteBtn.onclick = ()=>deleteTournament(id);
+
+        actions.append(editBtn,deleteBtn);
+
+      }else{
+
+        const locked = document.createElement("p");
+        locked.className = "message";
+        locked.textContent =
+          "🔒 Permanently completed. Status changes and deletion are disabled.";
+
+        card.append(locked);
+
+      }
+
+      card.append(actions);
+
+      if(status === "Completed"){
+        $("completedList").append(card);
+      }else if(status === "Live"){
+        $("liveList").append(card);
+      }else{
+        $("upcomingList").append(card);
+      }
+
+    });
+
+    if(!$("upcomingList").children.length){
+      $("upcomingList").textContent = "No upcoming tournaments.";
+    }
+
+    if(!$("liveList").children.length){
+      $("liveList").textContent = "No live tournaments.";
+    }
+
+    if(!$("completedList").children.length){
+      $("completedList").textContent = "No completed tournaments.";
+    }
+
+  }catch(error){
+
+    $("upcomingList").textContent = "Error: "+error.message;
+    $("liveList").textContent = "";
+    $("completedList").textContent = "";
+
+  }
+
 }
 
-// EDIT TOURNAMENT
+
+// ---------------- CHANGE TOURNAMENT STATUS ----------------
+
+async function setTournamentStatus(id,newStatus){
+
+  try{
+
+    const ref = doc(db,"tournaments",id);
+    const snap = await getDoc(ref);
+
+    if(!snap.exists()){
+      alert("Tournament not found.");
+      return;
+    }
+
+    const currentStatus = snap.data().status || "Upcoming";
+
+    if(currentStatus === "Completed"){
+      alert("This tournament is permanently completed.");
+      return;
+    }
+
+    if(!["Upcoming","Live","Completed"].includes(newStatus)){
+      alert("Invalid status.");
+      return;
+    }
+
+    await updateDoc(ref,{
+      status:newStatus
+    });
+
+    alert("Tournament moved to "+newStatus+".");
+
+    await loadTournaments();
+
+  }catch(error){
+
+    alert("Status update error: "+error.message);
+
+  }
+
+}
+
+
+// ---------------- EDIT TOURNAMENT ----------------
 
 async function editTournament(id,t){
 
- const game=prompt("Game: BGMI or Free Fire",t.game||"BGMI");
- if(game===null)return;
+  if((t.status || "Upcoming") === "Completed"){
+    alert("Completed tournament cannot be edited.");
+    return;
+  }
 
- const cleanGame=game.trim().toLowerCase();
- if(!["bgmi","free fire"].includes(cleanGame)){
-   alert("Game must be BGMI or Free Fire.");
-   return;
- }
+  const title = prompt("Tournament Name:",t.title || "");
+  if(title === null) return;
 
- const title=prompt("Tournament Name:",t.title||"");
- if(title===null)return;
+  const game = prompt("Game (BGMI / Free Fire):",t.game || "BGMI");
+  if(game === null) return;
 
- const mode=prompt("Mode: Solo, Duo or Squad",t.mode||"Solo");
- if(mode===null)return;
+  const mode = prompt("Mode (Solo / Duo / Squad):",t.mode || "Solo");
+  if(mode === null) return;
 
- const cleanMode=mode.trim();
- if(!["Solo","Duo","Squad"].includes(cleanMode)){
-   alert("Mode must be Solo, Duo or Squad.");
-   return;
- }
+  const date = prompt("Date (YYYY-MM-DD):",t.date || "");
+  if(date === null) return;
 
- const date=prompt("Tournament Date (YYYY-MM-DD):",t.date||"");
- if(date===null)return;
+  const time = prompt("Time (HH:MM):",t.time || "");
+  if(time === null) return;
 
- const time=prompt("Tournament Time (HH:MM):",t.time||"");
- if(time===null)return;
+  const youtube = prompt("YouTube Live Link:",t.youtube || "");
+  if(youtube === null) return;
 
- const youtubeLink=prompt("YouTube Live Link (leave blank to remove):",t.youtubeLink||"");
- if(youtubeLink===null)return;
+  if(!title.trim() || !date.trim() || !time.trim()){
+    alert("Name, date and time cannot be empty.");
+    return;
+  }
 
- if(youtubeLink.trim() &&
-    !/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(youtubeLink.trim())){
-   alert("Enter a valid YouTube link.");
-   return;
- }
+  if(!["BGMI","Free Fire"].includes(game)){
+    alert("Invalid game.");
+    return;
+  }
 
- const status=prompt("Status: Upcoming, Live or Completed",t.status||"Upcoming");
- if(status===null)return;
+  if(!["Solo","Duo","Squad"].includes(mode)){
+    alert("Invalid mode.");
+    return;
+  }
 
- const cleanStatus=status.trim();
- if(!["Upcoming","Live","Completed"].includes(cleanStatus)){
-   alert("Invalid tournament status.");
-   return;
- }
+  try{
 
- if(!title.trim()||!date.trim()||!time.trim()){
-   alert("Name, date and time are required.");
-   return;
- }
+    const ref = doc(db,"tournaments",id);
+    const latest = await getDoc(ref);
 
- try{
+    if(!latest.exists()){
+      alert("Tournament not found.");
+      return;
+    }
 
-   await updateDoc(doc(db,"tournaments",id),{
-     game:cleanGame==="bgmi"?"BGMI":"Free Fire",
-     title:title.trim(),
-     mode:cleanMode,
-     date:date.trim(),
-     time:time.trim(),
-     youtubeLink:youtubeLink.trim(),
-     status:cleanStatus,
-     updatedAt:Date.now()
-   });
+    if((latest.data().status || "Upcoming") === "Completed"){
+      alert("Completed tournament cannot be edited.");
+      return;
+    }
 
-   alert("Tournament updated successfully!");
-   await loadTournaments();
+    await updateDoc(ref,{
+      title:title.trim(),
+      game,
+      mode,
+      date:date.trim(),
+      time:time.trim(),
+      youtube:youtube.trim()
+    });
 
- }catch(error){
-   alert("Edit error: "+error.message);
- }
+    alert("Tournament details updated!");
+    await loadTournaments();
+
+  }catch(error){
+
+    alert("Edit error: "+error.message);
+
+  }
+
 }
 
-// PLAYER CARD
 
-function createPlayerCard(r){
+// ---------------- DELETE TOURNAMENT ----------------
 
- const card=document.createElement("div");
- card.className="card";
+async function deleteTournament(id){
 
- const info=document.createElement("div");
+  const confirmed = confirm(
+    "Delete this tournament permanently?"
+  );
 
- info.textContent=
-   "Player: "+(r.playerName||"")+
-   "\nBGMI / Game ID: "+(r.bgmiId||"")+
-   "\nIGN: "+(r.ign||"")+
-   "\nMode: "+(r.mode||"")+
-   "\nWhatsApp: "+(r.whatsapp||"")+
-   "\nTournament ID: "+(r.tournamentId||"")+
-   "\nStatus: "+(r.status||"Pending");
+  if(!confirmed) return;
 
- info.style.whiteSpace="pre-line";
- card.append(info);
+  try{
 
- if((r.status||"Pending")==="Pending"){
+    const ref = doc(db,"tournaments",id);
+    const snap = await getDoc(ref);
 
-   const actions=document.createElement("div");
-   actions.className="actions";
+    if(!snap.exists()) return;
 
-   const approve=document.createElement("button");
-   approve.textContent="APPROVE";
-   approve.onclick=()=>changeStatus(r.id,"Approved");
+    if((snap.data().status || "Upcoming") === "Completed"){
+      alert("Completed tournament cannot be deleted.");
+      return;
+    }
 
-   const reject=document.createElement("button");
-   reject.textContent="REJECT";
-   reject.className="secondary";
-   reject.onclick=()=>changeStatus(r.id,"Rejected");
+    await deleteDoc(ref);
 
-   actions.append(approve,reject);
-   card.append(actions);
- }
+    alert("Tournament deleted.");
+    await loadTournaments();
 
- return card;
+  }catch(error){
+
+    alert("Delete error: "+error.message);
+
+  }
+
 }
 
-// LOAD REGISTRATIONS
+
+// ---------------- LOAD REGISTRATIONS ----------------
 
 async function loadRegistrations(){
 
- $("pendingList").textContent="Loading...";
- $("approvedList").textContent="Loading...";
- $("rejectedList").textContent="Loading...";
+  $("pendingList").textContent = "Loading...";
+  $("approvedList").textContent = "Loading...";
+  $("rejectedList").textContent = "Loading...";
 
- try{
+  try{
 
-   const snap=await getDocs(collection(db,"registrations"));
+    const snap = await getDocs(collection(db,"registrations"));
 
-   registrations=snap.docs.map(d=>({
-     id:d.id,
-     ...d.data()
-   }));
+    allRegistrations = [];
 
-   $("pendingList").innerHTML="";
-   $("approvedList").innerHTML="";
-   $("rejectedList").innerHTML="";
+    $("pendingList").innerHTML = "";
+    $("approvedList").innerHTML = "";
+    $("rejectedList").innerHTML = "";
 
-   const groups={Pending:[],Approved:[],Rejected:[]};
+    snap.forEach(item=>{
 
-   registrations.forEach(r=>{
-     const status=r.status||"Pending";
-     if(groups[status])groups[status].push(r);
-     else groups.Pending.push(r);
-   });
+      const data = item.data();
 
-   function renderGroup(list,container){
-     if(list.length===0){
-       container.innerHTML='<p class="empty">No players here.</p>';
-       return;
-     }
-     list.forEach(r=>container.append(createPlayerCard(r)));
-   }
+      const registration = {
+        id:item.id,
+        ...data,
+        status:data.status || "Pending"
+      };
 
-   renderGroup(groups.Pending,$("pendingList"));
-   renderGroup(groups.Approved,$("approvedList"));
-   renderGroup(groups.Rejected,$("rejectedList"));
+      allRegistrations.push(registration);
 
- }catch(error){
-   $("pendingList").textContent="Error: "+error.message;
-   $("approvedList").textContent="Error loading players.";
-   $("rejectedList").textContent="Error loading players.";
- }
+      const card = document.createElement("div");
+      card.className = "registration";
+
+      const heading = document.createElement("b");
+      heading.textContent =
+        data.playerName || data.ign || "Player";
+
+      const details = document.createElement("p");
+      details.className = "details";
+      details.textContent =
+        "IGN: "+safeText(data.ign)+
+        "\nBGMI ID: "+safeText(data.bgmiId)+
+        "\nMode: "+safeText(data.mode)+
+        "\nWhatsApp: "+safeText(data.whatsapp)+
+        "\nTournament ID: "+safeText(data.tournamentId)+
+        "\nStatus: "+registration.status;
+
+      details.style.whiteSpace = "pre-line";
+
+      card.append(heading,details);
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      if(registration.status === "Pending"){
+
+        const approveBtn = document.createElement("button");
+        approveBtn.className = "btn-green";
+        approveBtn.textContent = "APPROVE";
+
+        approveBtn.onclick = ()=>changeRegistrationStatus(
+          item.id,"Approved"
+        );
+
+        const rejectBtn = document.createElement("button");
+        rejectBtn.className = "btn-orange";
+        rejectBtn.textContent = "REJECT";
+
+        rejectBtn.onclick = ()=>changeRegistrationStatus(
+          item.id,"Rejected"
+        );
+
+        actions.append(approveBtn,rejectBtn);
+
+      }
+
+      const removeBtn = document.createElement("button");
+      removeBtn.className = "btn-red";
+      removeBtn.textContent = "REMOVE PLAYER";
+
+      removeBtn.onclick = ()=>removePlayer(item.id);
+
+      actions.append(removeBtn);
+      card.append(actions);
+
+      if(registration.status === "Approved"){
+        $("approvedList").append(card);
+      }else if(registration.status === "Rejected"){
+        $("rejectedList").append(card);
+      }else{
+        $("pendingList").append(card);
+      }
+
+    });
+
+    if(!$("pendingList").children.length){
+      $("pendingList").textContent = "No pending registrations.";
+    }
+
+    if(!$("approvedList").children.length){
+      $("approvedList").textContent = "No approved registrations.";
+    }
+
+    if(!$("rejectedList").children.length){
+      $("rejectedList").textContent = "No rejected registrations.";
+    }
+
+    showMessage(
+      "registrationMessage",
+      "Total registrations: "+allRegistrations.length
+    );
+
+  }catch(error){
+
+    showMessage("registrationMessage","Error: "+error.message);
+
+    $("pendingList").textContent = "";
+    $("approvedList").textContent = "";
+    $("rejectedList").textContent = "";
+
+  }
+
 }
 
-// CHANGE PLAYER STATUS
 
-async function changeStatus(id,status){
+// ---------------- APPROVE / REJECT ----------------
 
- try{
-   await updateDoc(doc(db,"registrations",id),{
-     status,
-     reviewedAt:Date.now()
-   });
+async function changeRegistrationStatus(id,status){
 
-   alert("Player status: "+status);
-   await loadRegistrations();
+  try{
 
- }catch(error){
-   alert("Error: "+error.message);
- }
+    await updateDoc(doc(db,"registrations",id),{
+      status
+    });
+
+    await loadRegistrations();
+
+  }catch(error){
+
+    alert("Registration update error: "+error.message);
+
+  }
+
 }
 
-// REFRESH BUTTONS
 
-$("refreshT").onclick=loadTournaments;
-$("refreshR").onclick=loadRegistrations;
+// ---------------- REMOVE PLAYER ----------------
 
-// CSV EXPORT
+async function removePlayer(id){
 
-$("csvBtn").onclick=()=>{
+  const confirmed = confirm(
+    "Are you sure you want to remove this player?"
+  );
 
- if(registrations.length===0){
-   alert("No registrations to export.");
-   return;
- }
+  if(!confirmed) return;
 
- const fields=[
-   "playerName","bgmiId","ign","mode",
-   "whatsapp","tournamentId","status"
- ];
+  try{
 
- const quote=value=>
-   '"'+String(value??"").replace(/"/g,'""')+'"';
+    await deleteDoc(doc(db,"registrations",id));
 
- const rows=[fields.join(",")];
+    alert("Player removed successfully.");
 
- registrations.forEach(r=>{
-   rows.push(fields.map(f=>
-     quote(f==="status"?(r.status||"Pending"):r[f])
-   ).join(","));
- });
+    await loadRegistrations();
 
- const blob=new Blob(
-   [rows.join("\n")],
-   {type:"text/csv;charset=utf-8"}
- );
+  }catch(error){
 
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="UGX-ESPORTS-Registrations.csv";
- a.click();
- URL.revokeObjectURL(url);
+    alert("Remove error: "+error.message);
+
+  }
+
+}
+
+
+// ---------------- CSV EXPORT ----------------
+
+$("exportBtn").onclick = ()=>{
+
+  if(!allRegistrations.length){
+    alert("No registrations to export.");
+    return;
+  }
+
+  const headers = [
+    "Player Name",
+    "IGN",
+    "BGMI ID",
+    "Mode",
+    "WhatsApp",
+    "Tournament ID",
+    "Status"
+  ];
+
+  const rows = allRegistrations.map(r=>[
+    r.playerName || "",
+    r.ign || "",
+    r.bgmiId || "",
+    r.mode || "",
+    r.whatsapp || "",
+    r.tournamentId || "",
+    r.status || "Pending"
+  ]);
+
+  const csv = [headers,...rows]
+    .map(row=>row.map(value=>
+      '"'+String(value).replace(/"/g,'""')+'"'
+    ).join(","))
+    .join("\n");
+
+  const blob = new Blob(
+    ["\uFEFF"+csv],
+    {type:"text/csv;charset=utf-8;"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = "UGX-ESPORTS-Registrations.csv";
+  a.click();
+
+  URL.revokeObjectURL(url);
+
 };
 
+
+$("refreshRegistrations").onclick = loadRegistrations;
+
 </script>
+
 </body>
 </html>
