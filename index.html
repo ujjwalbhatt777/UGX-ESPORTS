@@ -1,116 +1,135 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="google-site-verification" content="VwiXl52IvPo4kpJR94vj7QB1Yt2shCzHVLdOc9FYjP0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>UGX ESPORTS</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#090909;color:white;font-family:Arial,sans-serif}
-header{padding:20px;text-align:center;border-bottom:1px solid #333}
-.logo{font-size:30px;font-weight:900;color:#ef2929}
-.logo span{color:#ccc}
-nav{margin-top:15px}
-nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
-.hero{text-align:center;padding:65px 20px;background:linear-gradient(135deg,#240000,#090909 70%)}
-.hero h1{font-size:36px;margin-bottom:15px}
-.hero h1 span{color:#f22}
-.hero p{color:#bbb;line-height:1.6}
-.btn{display:inline-block;background:#e52222;color:white;padding:12px 22px;border:0;border-radius:5px;text-decoration:none;margin-top:20px;font-weight:bold;cursor:pointer}
-section{padding:40px 18px;text-align:center}
-h2{font-size:26px;margin-bottom:24px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:900px;margin:auto}
-.card{background:#171717;border:1px solid #333;border-radius:10px;padding:22px 15px}
-.card h3{color:#f33;margin-bottom:12px}
-.card p{color:#bbb;line-height:1.6;margin:8px 0}
-.status{color:#aaa;font-size:13px;margin-top:12px}
-form{max-width:480px;margin:auto;background:#171717;border:1px solid #333;padding:22px;border-radius:10px;text-align:left}
-label{display:block;margin:14px 0 6px;color:#ddd}
-input,select{width:100%;padding:12px;background:#090909;color:white;border:1px solid #444;border-radius:5px}
-button{cursor:pointer}
-#message{text-align:center;margin-top:15px;color:#eee}
-footer{border-top:1px solid #333;text-align:center;padding:25px;color:#888;font-size:13px}
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:white;
+ font-family:Arial,sans-serif
+}
+header{
+ background:#151515;padding:18px;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:2px solid red
+}
+.logo{font-size:24px;font-weight:bold;color:red}
+nav a{color:white;text-decoration:none;margin:7px;font-size:13px}
+.hero{text-align:center;padding:65px 15px;background:linear-gradient(135deg,#240000,#080808)}
+.hero h1{font-size:38px;margin:5px}
+.hero span{color:red}
+.hero p{color:#bbb}
+.btn{
+ display:inline-block;background:red;color:white;
+ padding:12px 20px;border:0;border-radius:5px;
+ text-decoration:none;font-weight:bold;cursor:pointer
+}
+section{padding:25px 15px;max-width:1000px;margin:auto}
+h2{border-left:4px solid red;padding-left:10px}
+.modes,.tournaments{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{
+ background:#171717;padding:17px;border:1px solid #333;
+ border-radius:9px;margin-bottom:10px
+}
+.card h3{color:#ff3333}
+input,select{
+ width:100%;padding:13px;margin:8px 0;
+ background:#222;color:white;border:1px solid #444;border-radius:5px
+}
+button:disabled{opacity:.5}
+.status{color:#ff4545;font-weight:bold}
+.small{color:#aaa;font-size:13px}
+footer{text-align:center;padding:25px;background:#151515;color:#aaa}
+footer a{color:red}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">UGX <span>ESPORTS</span></div>
-<nav>
-<a href="#home">Home</a>
-<a href="#modes">Modes</a>
-<a href="#tournaments">Tournaments</a>
-<a href="#register">Register</a>
-</nav>
+ <div class="logo">UGX ESPORTS</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#modes">Modes</a>
+  <a href="#tournaments">Tournaments</a>
+  <a href="#register">Register</a>
+ </nav>
 </header>
 
 <div class="hero" id="home">
-<h1>WELCOME TO <span>UGX ESPORTS</span></h1>
-<p>Compete. Play. Prove Yourself.<br>Your battleground. Your legacy.</p>
-<a class="btn" href="#tournaments">Explore Tournaments</a>
+ <h1>WELCOME TO <span>UGX ESPORTS</span></h1>
+ <p>Play • Compete • Win</p>
+ <a href="#tournaments" class="btn">Explore Tournaments</a>
 </div>
 
 <section id="modes">
-<h2>GAME MODES</h2>
-<div class="cards">
-<div class="card"><h3>SOLO</h3><p>Prove your skills.</p></div>
-<div class="card"><h3>DUO</h3><p>Team up with your partner.</p></div>
-<div class="card"><h3>SQUAD</h3><p>Dominate together.</p></div>
-</div>
+ <h2>Game Modes</h2>
+ <div class="modes">
+  <div class="card"><h3>SOLO</h3><p>Fight alone and win.</p></div>
+  <div class="card"><h3>DUO</h3><p>Play with your teammate.</p></div>
+  <div class="card"><h3>SQUAD</h3><p>Play together as a team.</p></div>
+ </div>
 </section>
 
 <section id="tournaments">
-<h2>LIVE TOURNAMENTS</h2>
-<div class="cards" id="tournamentList">
-<div class="card">Loading tournaments...</div>
-</div>
+ <h2>Upcoming Tournaments</h2>
+ <div id="upcoming" class="tournaments">Loading...</div>
+
+ <h2>Live Tournaments</h2>
+ <div id="live" class="tournaments">Loading...</div>
+
+ <h2>Completed Tournaments</h2>
+ <div id="completed" class="tournaments">Loading...</div>
 </section>
 
 <section id="register">
-<h2>PLAYER REGISTRATION</h2>
-<form id="registrationForm">
-<label>Player Name</label>
-<input id="playerName" required maxlength="50">
+ <h2>Player Registration</h2>
+ <div class="card">
+  <form id="registerForm">
+   <input id="playerName" placeholder="Player Name" required>
+   <input id="bgmiId" placeholder="BGMI / Free Fire ID" required>
+   <input id="ign" placeholder="In Game Name (IGN)" required>
 
-<label>BGMI ID</label>
-<input id="bgmiId" required maxlength="30">
+   <select id="mode" required>
+    <option value="">Select Mode</option>
+    <option value="Solo">Solo</option>
+    <option value="Duo">Duo</option>
+    <option value="Squad">Squad</option>
+   </select>
 
-<label>In-Game Name</label>
-<input id="ign" required maxlength="50">
+   <input id="whatsapp" placeholder="WhatsApp Number (Optional)">
 
-<label>Game Mode</label>
-<select id="mode" required>
-<option value="">Select Mode</option>
-<option>Solo</option>
-<option>Duo</option>
-<option>Squad</option>
-</select>
+   <select id="tournamentId" required>
+    <option value="">Select Upcoming Tournament</option>
+   </select>
 
-<label>WhatsApp Number (optional)</label>
-<input id="whatsapp" type="tel" maxlength="20">
-
-<label>Select Tournament</label>
-<select id="tournamentId" required>
-<option value="">Loading tournaments...</option>
-</select>
-
-<button class="btn" type="submit">SUBMIT REGISTRATION</button>
-<div id="message"></div>
-</form>
+   <button class="btn" id="submitBtn" type="submit">Register Now</button>
+  </form>
+  <p id="message"></p>
+  <p class="small">Registration approval is managed by the UGX ESPORTS admin.</p>
+ </div>
 </section>
 
 <footer>
-<p>© 2026 UGX ESPORTS. All Rights Reserved.</p>
-<p>Play Fair. Respect Everyone.</p>
+ <h3>UGX ESPORTS</h3>
+ <p>Follow us for tournament updates</p>
+ <a href="https://whatsapp.com/channel/0029Vb9bXim9mrGY5sf5vU3a" target="_blank">WhatsApp Channel</a>
+ <br><br>
+ <a href="https://youtube.com/@ujjwalis_live?si=DoZFM8C-tI6JqWbK" target="_blank">YouTube</a>
+ <p>© 2026 UGX ESPORTS</p>
 </footer>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {
- getFirestore, collection, getDocs, addDoc
+ getFirestore, collection, getDocs, addDoc, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
+// IMPORTANT: Keep your existing Firebase configuration here.
 const firebaseConfig = {
  apiKey: "AIzaSyB8mFqVYjMRvDsh1q7n3LC9_vPmvil1ubU",
  authDomain: "ugxesports.firebaseapp.com",
@@ -123,90 +142,121 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-const list = document.getElementById("tournamentList");
-const select = document.getElementById("tournamentId");
-const message = document.getElementById("message");
+let tournaments = [];
+
+const upcomingBox = document.getElementById("upcoming");
+const liveBox = document.getElementById("live");
+const completedBox = document.getElementById("completed");
+const tournamentSelect = document.getElementById("tournamentId");
+
+function safe(value){
+ return String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function tournamentCard(t){
+ return `
+ <div class="card">
+  <h3>${safe(t.title)}</h3>
+  <p>Game: ${safe(t.game)}</p>
+  <p>Mode: ${safe(t.mode)}</p>
+  <p>Date: ${safe(t.date)}</p>
+  <p>Time: ${safe(t.time)}</p>
+  <p>Map: ${safe(t.map)}</p>
+  <p>Prize: ${safe(t.prize)}</p>
+  <p>Entry: ${safe(t.entry)}</p>
+  <p class="status">${safe(t.status)}</p>
+  ${t.status === "Completed" && (t.resultsText || t.leaderboardText) ?
+   `<hr><p>${safe(t.resultsText)}</p><p>${safe(t.leaderboardText)}</p>` : ""}
+ </div>`;
+}
 
 async function loadTournaments(){
- try {
-  const snap = await getDocs(collection(db,"tournaments"));
-  list.innerHTML = "";
-  select.innerHTML = '<option value="">Select Tournament</option>';
+ try{
+  const snapshot = await getDocs(collection(db,"tournaments"));
+  tournaments = snapshot.docs.map(d=>({id:d.id,...d.data()}));
 
-  if(snap.empty){
-   list.innerHTML = '<div class="card">No tournaments available right now.</div>';
-   return;
-  }
+  upcomingBox.innerHTML = "";
+  liveBox.innerHTML = "";
+  completedBox.innerHTML = "";
+  tournamentSelect.innerHTML = '<option value="">Select Upcoming Tournament</option>';
 
-  snap.forEach(docSnap => {
-   const t = docSnap.data();
+  tournaments.forEach(t=>{
+   const card = tournamentCard(t);
 
-   const card = document.createElement("div");
-   card.className = "card";
-
-   const title = document.createElement("h3");
-   title.textContent = t.title || "UGX Tournament";
-
-   const details = document.createElement("p");
-   details.textContent = (t.mode || "Mode TBA") + " | " +
-    (t.date || "Date TBA") + " | " + (t.time || "Time TBA");
-
-   const type = document.createElement("p");
-   type.textContent = t.type || "Free";
-
-   const button = document.createElement("button");
-   button.className = "btn";
-   button.textContent = "Register";
-   button.type = "button";
-   button.addEventListener("click", () => {
-    select.value = docSnap.id;
-    document.getElementById("register").scrollIntoView({behavior:"smooth"});
-   });
-
-   card.append(title,details,type,button);
-   list.appendChild(card);
-
-   const option = document.createElement("option");
-   option.value = docSnap.id;
-   option.textContent = t.title || "UGX Tournament";
-   select.appendChild(option);
+   if(t.status === "Upcoming"){
+    upcomingBox.innerHTML += card;
+    const option = document.createElement("option");
+    option.value = t.id;
+    option.textContent = `${t.title} - ${t.mode}`;
+    tournamentSelect.appendChild(option);
+   }
+   else if(t.status === "Live"){
+    liveBox.innerHTML += card;
+   }
+   else if(t.status === "Completed"){
+    completedBox.innerHTML += card;
+   }
   });
- } catch(error) {
+
+  if(!upcomingBox.innerHTML) upcomingBox.textContent = "No upcoming tournaments.";
+  if(!liveBox.innerHTML) liveBox.textContent = "No live tournaments.";
+  if(!completedBox.innerHTML) completedBox.textContent = "No completed tournaments.";
+
+ }catch(error){
   console.error(error);
-  list.innerHTML = '<div class="card">Could not load tournaments. Please try again later.</div>';
+  upcomingBox.textContent = "Unable to load tournaments. Please check Firebase configuration.";
  }
 }
 
-document.getElementById("registrationForm").addEventListener("submit", async (e)=>{
+document.getElementById("registerForm").addEventListener("submit",async(e)=>{
  e.preventDefault();
+
+ const btn = document.getElementById("submitBtn");
+ const message = document.getElementById("message");
+ btn.disabled = true;
  message.textContent = "Submitting...";
 
- const playerName = document.getElementById("playerName").value.trim();
- const bgmiId = document.getElementById("bgmiId").value.trim();
- const ign = document.getElementById("ign").value.trim();
- const mode = document.getElementById("mode").value;
- const whatsapp = document.getElementById("whatsapp").value.trim();
- const tournamentId = select.value;
+ const tournament = tournaments.find(t=>t.id===tournamentSelect.value);
 
- if(!playerName || !bgmiId || !ign || !mode || !tournamentId){
-  message.textContent = "Please fill all required fields.";
+ if(!tournament || tournament.status !== "Upcoming"){
+  message.textContent = "Please select a valid upcoming tournament.";
+  btn.disabled = false;
   return;
  }
 
- try {
+ const mode = document.getElementById("mode").value;
+ if(mode !== tournament.mode){
+  message.textContent = "Selected mode does not match the tournament mode.";
+  btn.disabled = false;
+  return;
+ }
+
+ try{
   await addDoc(collection(db,"registrations"),{
-   playerName,bgmiId,ign,mode,whatsapp,tournamentId,
-   createdAt:Date.now()
+   playerName:document.getElementById("playerName").value.trim(),
+   bgmiId:document.getElementById("bgmiId").value.trim(),
+   ign:document.getElementById("ign").value.trim(),
+   mode:mode,
+   whatsapp:document.getElementById("whatsapp").value.trim(),
+   tournamentId:tournament.id,
+   createdAt:serverTimestamp()
   });
-  message.textContent = "Registration submitted successfully!";
+
+  message.textContent = "Registration submitted successfully! Await admin approval.";
   e.target.reset();
- } catch(error) {
+
+ }catch(error){
   console.error(error);
   message.textContent = "Registration failed. Please try again.";
  }
+
+ btn.disabled = false;
 });
 
 loadTournaments();
 </script>
+
 </body>
 </html>
