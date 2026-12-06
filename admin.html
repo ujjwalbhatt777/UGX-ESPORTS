@@ -199,8 +199,21 @@ footer{text-align:center;color:#777;padding:25px}
 
   </div>
 </div>
-
-<footer>UGX ESPORTS © 2026</footer>
+  <footer>UGX ESPORTS © 2026</footer>
+  fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${firebaseConfig.apiKey}`, {
+  method: "POST",
+  headers: {"Content-Type": "application/json"},
+  body: JSON.stringify({
+    email: "not-an-email",
+    password: "test123456",
+    returnSecureToken: true
+  })
+})
+.then(async response => {
+  const data = await response.json();
+  alert("Firebase API test: " + (data.error?.message || "Unexpected response"));
+})
+.catch(error => alert("Network test error: " + error.message));
 
 <script type="module">
 
