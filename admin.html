@@ -7,87 +7,40 @@
 
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:#090909;
-  color:#fff;
-  font-family:Arial,sans-serif;
-}
-header{
-  background:#151515;
-  padding:18px;
-  border-bottom:2px solid #e50914;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
+body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif}
+header{background:#151515;padding:18px;border-bottom:2px solid #e50914;display:flex;justify-content:space-between;align-items:center;gap:10px}
 h1{font-size:22px;margin:0;color:#ff3030}
 h2{font-size:19px}
 main{max-width:1100px;margin:auto;padding:18px}
-.card{
-  background:#171717;
-  border:1px solid #333;
-  border-radius:12px;
-  padding:16px;
-  margin:14px 0;
-}
-input,select,button{
-  width:100%;
-  padding:12px;
-  margin:7px 0;
-  border-radius:7px;
-  border:1px solid #444;
-  background:#222;
-  color:white;
-  font-size:15px;
-}
-button{
-  background:#d71920;
-  border:0;
-  font-weight:bold;
-  cursor:pointer;
-}
+.card{background:#171717;border:1px solid #333;border-radius:12px;padding:16px;margin:14px 0}
+input,select,button,textarea{width:100%;padding:12px;margin:7px 0;border-radius:7px;border:1px solid #444;background:#222;color:white;font-size:15px}
+textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
+button{background:#d71920;border:0;font-weight:bold;cursor:pointer}
 button.secondary{background:#444}
 button.green{background:#168044}
 button.orange{background:#b66b00}
 button:disabled{opacity:.5;cursor:not-allowed}
-.row{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
+.row{display:flex;gap:8px;flex-wrap:wrap}
 .row button{flex:1;min-width:100px}
-.tabs{
-  display:flex;
-  gap:7px;
-  flex-wrap:wrap;
-}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}
 .tabs button{flex:1;min-width:90px}
-.item{
-  background:#202020;
-  padding:13px;
-  border-radius:9px;
-  margin:10px 0;
-  border-left:3px solid #e50914;
-}
+.item{background:#202020;padding:13px;border-radius:9px;margin:10px 0;border-left:3px solid #e50914}
 .small{color:#aaa;font-size:13px}
 .status{color:#ff5555;font-weight:bold}
 .hidden{display:none!important}
 .message{color:#ff7777;white-space:pre-wrap}
 #dashboard{display:none}
+.result-heading{color:#ff4545;margin-top:18px}
 </style>
 </head>
 
 <body>
-
 <header>
   <h1>UGX ESPORTS</h1>
   <button id="logoutBtn" class="secondary hidden" style="width:auto">Logout</button>
 </header>
 
 <main>
-
 <section id="loginBox" class="card">
   <h2>Admin Login</h2>
   <input id="email" type="email" placeholder="Admin Email">
@@ -97,7 +50,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </section>
 
 <section id="dashboard">
-
   <div class="card">
     <h2>Create Tournament</h2>
     <input id="tName" placeholder="Tournament Name">
@@ -140,7 +92,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <button id="exportBtn" class="green">EXPORT CSV</button>
     <div id="registrationsList"></div>
   </div>
-
 </section>
 </main>
 
@@ -160,14 +111,18 @@ import {
 } from
 "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-/* Firebase Console se apni exact config copy karo */
+/*
+IMPORTANT:
+Keep your EXISTING Firebase config block from your old admin.html.
+Replace only the placeholder apiKey below with your existing config.
+*/
 const firebaseConfig = {
  apiKey: "AIzaSyB8mFqVYjMRvDsh1q7n3LC9_vPmvil1ubU",
-  authDomain: "ugxesports.firebaseapp.com",
-  projectId: "ugxesports",
-  storageBucket: "ugxesports.firebasestorage.app",
-  messagingSenderId: "792548774605",
-  appId: "1:792548774605:web:41ed54ca1d3a79dd748f84"
+ authDomain: "ugxesports.firebaseapp.com",
+ projectId: "ugxesports",
+ storageBucket: "ugxesports.firebasestorage.app",
+ messagingSenderId: "792548774605",
+ appId: "1:792548774605:web:41ed54ca1d3a79dd748f84"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -181,21 +136,19 @@ let currentRegistrationTab = "Pending";
 let editingId = null;
 let allRegistrations = [];
 
-function showMessage(id, message){
+function showMessage(id,message){
   $(id).textContent = message;
 }
 
 function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[char]);
 }
 
-$("loginBtn").onclick = async () => {
+/* LOGIN */
+
+$("loginBtn").onclick = async()=>{
   const email = $("email").value.trim();
   const password = $("password").value;
 
@@ -216,11 +169,11 @@ $("loginBtn").onclick = async () => {
   }
 };
 
-$("logoutBtn").onclick = async () => {
+$("logoutBtn").onclick = async()=>{
   await signOut(auth);
 };
 
-onAuthStateChanged(auth, async user => {
+onAuthStateChanged(auth,async user=>{
   $("dashboard").style.display = "none";
   $("loginBox").style.display = "block";
   $("logoutBtn").classList.add("hidden");
@@ -268,12 +221,11 @@ async function loadTournaments(){
     const snap = await getDocs(collection(db,"tournaments"));
     list.innerHTML = "";
 
-    const tournaments = snap.docs.map(d => ({
-      id:d.id,
-      ...d.data()
+    const tournaments = snap.docs.map(d=>({
+      id:d.id,...d.data()
     }));
 
-    const filtered = tournaments.filter(t =>
+    const filtered = tournaments.filter(t=>
       (t.status || "Upcoming") === currentTournamentTab
     );
 
@@ -282,7 +234,7 @@ async function loadTournaments(){
       return;
     }
 
-    filtered.forEach(t => {
+    filtered.forEach(t=>{
       const card = document.createElement("div");
       card.className = "item";
 
@@ -303,33 +255,80 @@ async function loadTournaments(){
         <p>Map: ${map || "Not set"}</p>
         <p>Prize: ${prize || "Not set"}</p>
         <p>Entry: ${entry || "Not set"}</p>
-        <p class="status">Status: ${status}</p>
+        <p class="status">Status: ${escapeHTML(status)}</p>
+
+        <h3 class="result-heading">Results & Leaderboard</h3>
+        <label>Match Results</label>
+        <textarea class="resultInput" placeholder="Enter tournament results">${escapeHTML(t.resultsText || "")}</textarea>
+
+        <label>Leaderboard (Rank, Player Name, Points)</label>
+        <textarea class="leaderboardInput" placeholder="Example:
+1. Player One - 25 Points
+2. Player Two - 18 Points
+3. Player Three - 12 Points">${escapeHTML(t.leaderboardText || "")}</textarea>
+
+        <button class="green" data-save-results="1">SAVE RESULTS</button>
+
         <div class="row">
           <button class="green" data-action="Live">LIVE</button>
           <button class="orange" data-action="Upcoming">UPCOMING</button>
           <button data-action="Completed">COMPLETE</button>
         </div>
+
         <div class="row">
           <button class="secondary" data-edit="1">EDIT</button>
           <button class="secondary" data-delete="1">DELETE</button>
         </div>
       `;
 
-      card.querySelectorAll("[data-action]").forEach(btn => {
+      /* SAVE RESULTS */
+
+      const saveResultsBtn = card.querySelector("[data-save-results]");
+      saveResultsBtn.disabled = status === "Completed";
+
+      saveResultsBtn.onclick = async()=>{
+        const resultsText = card.querySelector(".resultInput").value.trim();
+        const leaderboardText = card.querySelector(".leaderboardInput").value.trim();
+
+        if(status === "Completed"){
+          alert("Completed tournament results are locked.");
+          return;
+        }
+
+        saveResultsBtn.disabled = true;
+
+        try{
+          await updateDoc(doc(db,"tournaments",t.id),{
+            resultsText,
+            leaderboardText,
+            updatedAt:serverTimestamp()
+          });
+
+          alert("Results and leaderboard saved successfully!");
+        }catch(error){
+          alert("Save failed: " + error.message);
+        }finally{
+          saveResultsBtn.disabled = false;
+        }
+      };
+
+      /* STATUS BUTTONS */
+
+      card.querySelectorAll("[data-action]").forEach(btn=>{
         const nextStatus = btn.dataset.action;
-        btn.onclick = () => changeTournamentStatus(t.id,status,nextStatus);
+        btn.onclick = ()=>changeTournamentStatus(t.id,status,nextStatus);
       });
 
       const editBtn = card.querySelector("[data-edit]");
       editBtn.disabled = status === "Completed";
-      editBtn.onclick = () => startEdit(t);
+      editBtn.onclick = ()=>startEdit(t);
 
       const deleteBtn = card.querySelector("[data-delete]");
       deleteBtn.disabled = status === "Completed";
-      deleteBtn.onclick = () => removeTournament(t.id,status);
+      deleteBtn.onclick = ()=>removeTournament(t.id,status);
 
       if(status === "Completed"){
-        card.querySelectorAll("[data-action]").forEach(b => b.disabled = true);
+        card.querySelectorAll("[data-action]").forEach(b=>b.disabled=true);
       }
 
       list.appendChild(card);
@@ -395,7 +394,7 @@ function startEdit(t){
 
 function clearTournamentForm(){
   editingId = null;
-  ["tName","tDate","tTime","tMap","tPrize","tEntry"].forEach(id => $(id).value = "");
+  ["tName","tDate","tTime","tMap","tPrize","tEntry"].forEach(id=>$(id).value="");
   $("tGame").value = "BGMI";
   $("tMode").value = "Solo";
   $("createBtn").textContent = "CREATE TOURNAMENT";
@@ -404,7 +403,7 @@ function clearTournamentForm(){
 
 $("cancelEditBtn").onclick = clearTournamentForm;
 
-$("createBtn").onclick = async () => {
+$("createBtn").onclick = async()=>{
   const title = $("tName").value.trim();
   const game = $("tGame").value;
   const mode = $("tMode").value;
@@ -458,14 +457,13 @@ async function loadRegistrations(){
   try{
     const snap = await getDocs(collection(db,"registrations"));
 
-    allRegistrations = snap.docs.map(d => ({
-      id:d.id,
-      ...d.data()
+    allRegistrations = snap.docs.map(d=>({
+      id:d.id,...d.data()
     }));
 
     list.innerHTML = "";
 
-    const filtered = allRegistrations.filter(r =>
+    const filtered = allRegistrations.filter(r=>
       (r.status || "Pending") === currentRegistrationTab
     );
 
@@ -474,7 +472,7 @@ async function loadRegistrations(){
       return;
     }
 
-    filtered.forEach(r => {
+    filtered.forEach(r=>{
       const card = document.createElement("div");
       card.className = "item";
 
@@ -493,12 +491,11 @@ async function loadRegistrations(){
         </div>
       `;
 
-      card.querySelectorAll("[data-status]").forEach(btn => {
-        btn.onclick = () => updateRegistration(r.id,btn.dataset.status);
+      card.querySelectorAll("[data-status]").forEach(btn=>{
+        btn.onclick = ()=>updateRegistration(r.id,btn.dataset.status);
       });
 
-      card.querySelector("[data-remove]").onclick = () =>
-        removeRegistration(r.id);
+      card.querySelector("[data-remove]").onclick = ()=>removeRegistration(r.id);
 
       list.appendChild(card);
     });
@@ -533,25 +530,23 @@ async function removeRegistration(id){
 
 /* CSV EXPORT */
 
-$("exportBtn").onclick = () => {
+$("exportBtn").onclick = ()=>{
   const rows = [
     ["Player Name","IGN","BGMI ID","Mode","WhatsApp","Tournament ID","Status"]
   ];
 
-  allRegistrations.forEach(r => {
+  allRegistrations.forEach(r=>{
     rows.push([
       r.playerName,r.ign,r.bgmiId,r.mode,
       r.whatsapp,r.tournamentId,r.status || "Pending"
     ]);
   });
 
-  const csv = rows.map(row =>
-    row.map(value =>
-      '"' + String(value ?? "").replace(/"/g,'""') + '"'
-    ).join(",")
+  const csv = rows.map(row=>
+    row.map(value=>'"'+String(value ?? "").replace(/"/g,'""')+'"').join(",")
   ).join("\n");
 
-  const blob = new Blob(["\uFEFF" + csv],{
+  const blob = new Blob(["\uFEFF"+csv],{
     type:"text/csv;charset=utf-8;"
   });
 
@@ -565,20 +560,19 @@ $("exportBtn").onclick = () => {
 
 /* TAB BUTTONS */
 
-document.querySelectorAll("[data-tournament-tab]").forEach(btn => {
-  btn.onclick = async () => {
+document.querySelectorAll("[data-tournament-tab]").forEach(btn=>{
+  btn.onclick = async()=>{
     currentTournamentTab = btn.dataset.tournamentTab;
     await loadTournaments();
   };
 });
 
-document.querySelectorAll("[data-reg-tab]").forEach(btn => {
-  btn.onclick = async () => {
+document.querySelectorAll("[data-reg-tab]").forEach(btn=>{
+  btn.onclick = async()=>{
     currentRegistrationTab = btn.dataset.regTab;
     await loadRegistrations();
   };
 });
-
 </script>
 </body>
 </html>
