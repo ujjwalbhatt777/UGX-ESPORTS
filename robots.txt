@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://ujjwalbhatt777.github.io/UGX-ESPORTS/sitemap.xml
