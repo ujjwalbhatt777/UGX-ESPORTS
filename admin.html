@@ -241,6 +241,26 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
+  fetch(
+  `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${firebaseConfig.apiKey}`,
+  {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      email: "diagnostic-test@example.invalid",
+      password: "NotARealPassword123!",
+      returnSecureToken: true
+    })
+  }
+)
+.then(r => r.json())
+.then(data => {
+  $("loginMessage").textContent =
+    "API TEST: " + (data.error?.message || "Request accepted");
+})
+.catch(error => {
+  $("loginMessage").textContent = "TEST ERROR: " + error.message;
+});
 
 const $ = id => document.getElementById(id);
 
